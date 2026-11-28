@@ -238,6 +238,9 @@ function createMission(input) {
 }
 
 async function missionFromVoiceNote({ transcript, presetId }) {
+  // A recorded demo voice note carries its own mission; only typed or spoken text goes to the model.
+  const recorded = presetId ? store.presets.missionVoiceNotes.find((p) => p.id === presetId) : null;
+  if (recorded && !transcript) return { ...recorded.mission };
   if (isLive()) {
     try {
       const schema = {
