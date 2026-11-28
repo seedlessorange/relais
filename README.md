@@ -115,7 +115,7 @@ data/  — 50 fictional alumni, 10 students, 1 campus event, answer library,
 
 | Endpoint | Purpose |
 | --- | --- |
-| `POST /api/webhook/whatsapp` | Meta Cloud API payload shape; returns the messages to send back |
+| `GET/POST /api/webhook/whatsapp` | Meta Cloud API webhook: subscription handshake + inbound messages. Returns the messages in demo mode; **sends them** when WhatsApp credentials are configured |
 | `POST /api/transcribe` | voice note → text (Voxtral in live mode) |
 | `POST /api/policy/parse` · `POST /api/policy/:alumId` | policy card from a voice note; edits |
 | `POST /api/missions` · `GET /api/missions/:id/events` | create mission; SSE negotiation log |
@@ -123,6 +123,31 @@ data/  — 50 fictional alumni, 10 students, 1 campus event, answer library,
 | `POST /api/asks` · `POST /api/rate/:id/rating` · `POST /api/rate/:id/library` | ask flow |
 | `POST /api/profile/sync` · `POST /api/profile/undo` | LinkedIn sync and one-tap undo |
 | `GET /api/alumni?q=` · `GET /api/metrics` · `GET/POST /api/settings` | the rest |
+
+### Connecting real WhatsApp (Meta test number)
+
+The webhook speaks the Cloud API protocol end to end. To run it on the Meta
+test number (up to 5 registered phones, no business verification):
+
+1. On [developers.facebook.com](https://developers.facebook.com): create an
+   app, add the **WhatsApp** product, and register up to five recipient
+   phone numbers under "API Setup".
+2. Configure the webhook: callback URL
+   `https://<your-host>/api/webhook/whatsapp`, a verify token of your choice,
+   and subscribe to the **messages** field.
+3. Set the environment variables:
+   - `WHATSAPP_TOKEN` — a system-user access token with messaging permission
+     (the temporary token on the API Setup page expires in 24h)
+   - `WHATSAPP_PHONE_NUMBER_ID` — shown on the API Setup page
+   - `WHATSAPP_VERIFY_TOKEN` — the same string you typed in the webhook config
+   - `WHATSAPP_APP_SECRET` (recommended) — enables signature verification, so
+     nobody else can post fake inbound messages
+   - `WHATSAPP_ORGANISER_NUMBER` / `WHATSAPP_STUDENT_NUMBER` / `WHATSAPP_ALUM_NUMBER` —
+     your registered phones, mapping each to the organiser, student or alum
+     agent (the alum persona plays Hugo Mercier)
+4. Message the test number from a registered phone. Voice notes are
+   downloaded and transcribed by Voxtral in live mode; with no key the agent
+   asks the member to type instead.
 
 ## Tests
 

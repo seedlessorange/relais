@@ -1,4 +1,4 @@
-// Relais server — zero dependencies, Node 18+.
+// Relais server, zero dependencies, Node 18+.
 //   node server.js            → http://localhost:3000
 //   MISTRAL_API_KEY=... node server.js   → live model calls
 //
@@ -17,6 +17,7 @@ import { matchLibrary, routeQuestion, mergeReplies, buildLibraryBrief, tokenize 
 import { parsePolicyTranscript } from './lib/agents/policyParser.js';
 import { parseMissionTranscript } from './lib/agents/missionParser.js';
 import { createMistralClient, DEFAULT_MODELS } from './lib/mistral.js';
+import { verifyHub, signatureHeader, parseInbound, buildOutbound, sendMessages, fetchMediaBase64, whatsappConfigured } from './lib/whatsapp.js';
 
 const ROOT = fileURLToPath(new URL('.', import.meta.url));
 const PUBLIC = join(ROOT, 'public');
@@ -86,7 +87,7 @@ const isLive = () => mistral.isLive();
 const mode = () => (isLive() ? 'live' : 'simulated');
 
 // ---------------------------------------------------------------------------
-// Mission negotiation — paced so the web module can stream the log live.
+// Mission negotiation, paced so the web module can stream the log live.
 // Alums marked demo_role "judge_counter_time" get a WhatsApp card and their
 // human decides; everyone else is answered by their own alumni agent.
 // ---------------------------------------------------------------------------
@@ -135,7 +136,7 @@ async function negotiate(mission) {
         name: alum.name,
         brief,
         buttons: ['Accept', 'Adjust', 'Decline'],
-        hint: 'Card delivered on WhatsApp — waiting for a human reply (voice note or buttons).',
+        hint: 'Card delivered on WhatsApp, waiting for a human reply (voice note or buttons).',
       });
       decision = await waitForHumanReply(mission, alum, ownDecision);
       human = decision.reason_code === 'human_accepted' || decision.reason_code === 'human_declined';
@@ -190,7 +191,7 @@ function waitForHumanReply(mission, alum, fallbackDecision) {
 function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
 
 // ---------------------------------------------------------------------------
-// Mission creation — voice note (transcribed) → mission → negotiation
+// Mission creation, voice note (transcribed) → mission → negotiation
 // ---------------------------------------------------------------------------
 let missionCounter = 30;
 function createMission(input) {
@@ -270,13 +271,21 @@ function handleAsk({ question, presetId, askerId }) {
   // 2. Route to three matching alumni.
   const tokens = new Set(tokenize(text));
   const topics = preset?.topics ?? KNOWN_TOPICS.filter((t) => tokens.has(t.toLowerCase()));
-  const routed = routeQuestion({ question: text, topics, asker: askerWithType, alumni: store.alumni });
+  const routedByPolicy = routeQuestion({ question: text, topics, asker: askerWithType, alumni: store.alumni });
   const canned = store.cannedReplies[presetId] ?? [];
   const generic = store.cannedReplies._generic ?? [];
+  // A scripted demo question has recorded voice notes from named alumni. Those authors go
+  // first while their policy and monthly budget still allow it, so the brief merges three
+  // real answers instead of the generic note. Anyone else still comes from the router.
+  const recorded = canned
+    .map((r) => store.alumni.find((al) => al.id === r.alum_id))
+    .filter((al) => al?.policy && !al.policy.paused && al.policy.answers_questions !== false
+      && (al.given_this_month ?? 0) < (al.policy.monthly_budget ?? 0));
+  const routed = [...recorded, ...routedByPolicy.filter((al) => !recorded.includes(al))].slice(0, 3);
 
   const replies = routed.map((alum, i) => {
     // Only alumni with their own recorded reply carry it; everyone else
-    // answers with the generic note — never another author's words.
+    // answers with the generic note, never another author's words.
     const cannedReply = canned.find((r) => r.alum_id === alum.id) ?? generic[i % Math.max(generic.length, 1)];
     return {
       alum_id: alum.id,
@@ -374,7 +383,7 @@ function metrics() {
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
-  '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png',
+  '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp',
   '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8',
 };
 
@@ -387,6 +396,7 @@ function sendJson(res, status, obj) {
 async function readBody(req) {
   let data = '';
   for await (const chunk of req) data += chunk;
+  req.rawBody = data; // kept for webhook signature verification
   if (!data) return {};
   try { return JSON.parse(data); } catch { return {}; }
 }
@@ -419,7 +429,7 @@ const server = http.createServer(async (req, res) => {
         });
       }
       if (resource === 'alumni') {
-        // Every word of the query must match — "fintech Madrid" finds the
+        // Every word of the query must match, "fintech Madrid" finds the
         // Madrid fintech people, not a phrase.
         const words = (url.searchParams.get('q') ?? '').toLowerCase().split(/\s+/).filter(Boolean);
         const list = store.alumni
@@ -438,6 +448,21 @@ const server = http.createServer(async (req, res) => {
       }
       if (resource === 'asks') return sendJson(res, 200, store.asks);
       if (resource === 'library') return sendJson(res, 200, store.library);
+      if (resource === 'webhook' && sub === 'whatsapp') {
+        // Meta's subscription handshake: echo the challenge when the
+        // verify token matches WHATSAPP_VERIFY_TOKEN.
+        const challenge = verifyHub({
+          mode: url.searchParams.get('hub.mode'),
+          token: url.searchParams.get('hub.verify_token'),
+          challenge: url.searchParams.get('hub.challenge'),
+        }, process.env.WHATSAPP_VERIFY_TOKEN);
+        if (challenge !== null) {
+          res.writeHead(200, { 'Content-Type': 'text/plain' });
+          return res.end(challenge);
+        }
+        res.writeHead(403, { 'Content-Type': 'text/plain' });
+        return res.end('verification failed: WHATSAPP_VERIFY_TOKEN does not match');
+      }
       if (resource === 'linkedin-sync') return sendJson(res, 200, store.linkedinSync);
       if (resource === 'metrics') return sendJson(res, 200, metrics());
       if (resource === 'settings') {
@@ -517,8 +542,8 @@ const server = http.createServer(async (req, res) => {
         // The rule-based follow-up question still applies in live mode.
         if (!result.follow_up && (!result.policy.who_can_ask?.length || result.policy.monthly_budget == null)) {
           result.follow_up = !result.policy.who_can_ask?.length
-            ? 'Who should be able to reach you through Relais — students, alumni, or both?'
-            : 'How often can you give time to the network — once, twice, three times a month?';
+            ? 'Who should be able to reach you through Relais, students, alumni, or both?'
+            : 'How often can you give time to the network, once, twice, three times a month?';
         }
         return sendJson(res, 200, result);
       }
@@ -598,6 +623,14 @@ const server = http.createServer(async (req, res) => {
       }
 
       if (resource === 'webhook' && sub === 'whatsapp') {
+        // When an app secret is configured, verify Meta's signature so
+        // nobody else can post fake inbound messages.
+        if (process.env.WHATSAPP_APP_SECRET) {
+          const expected = signatureHeader(req.rawBody ?? '', process.env.WHATSAPP_APP_SECRET);
+          if (req.headers['x-hub-signature-256'] !== expected) {
+            return sendJson(res, 401, { error: 'invalid webhook signature' });
+          }
+        }
         return whatsappWebhook(body, res);
       }
 
@@ -642,41 +675,55 @@ function sseMission(req, res, missionId) {
 }
 
 // ---------------------------------------------------------------------------
-// WhatsApp Cloud API webhook (Meta payload shape) — the surface n8n flows
-// attach to. Returns the messages the flow should send back.
+// WhatsApp Cloud API webhook (Meta payload shape), the surface n8n flows
+// or Meta itself attach to. In demo mode it returns the messages it would
+// send; with WHATSAPP_TOKEN and WHATSAPP_PHONE_NUMBER_ID configured it
+// sends them, and voice notes are transcribed by Voxtral in live mode.
 // ---------------------------------------------------------------------------
 const phoneIdentities = {
-  '+33600000001': { role: 'organiser', name: 'Vibeathon team' },
-  '+33600000002': { role: 'student', name: 'Diego Almeida', id: 's-0002' },
-  '+33600000003': { role: 'alum', name: 'Inès Moreau', id: 'a-0142' },
-  '+33600000004': { role: 'alum', name: 'Hugo Mercier', id: 'a-0310' },
+  [process.env.WHATSAPP_ORGANISER_NUMBER ?? '+33600000001']: { role: 'organiser', name: 'Vibeathon team' },
+  [process.env.WHATSAPP_STUDENT_NUMBER ?? '+33600000002']: { role: 'student', name: 'Diego Almeida', id: 's-0002' },
+  [process.env.WHATSAPP_ALUM_NUMBER ?? '+33600000003']: { role: 'alum', name: 'Hugo Mercier', id: 'a-0310' },
 };
 
 async function whatsappWebhook(body, res) {
-  const metaMsg = body?.entry?.[0]?.changes?.[0]?.value?.messages?.[0];
-  if (!metaMsg) return sendJson(res, 200, { messages: [] }); // webhook verification / status pings
-  const identity = phoneIdentities[metaMsg.from] ?? { role: 'unknown' };
-  const out = [];
-  const reply = (text, buttons = null) => out.push({ to: metaMsg.from, type: 'text', text: { body: text }, ...(buttons ? { buttons } : {}) });
+  const inbound = parseInbound(body);
+  if (!inbound) return sendJson(res, 200, { messages: [] }); // delivery receipts, status pings
 
-  // Voice notes arrive with a media id; n8n downloads and posts the audio
-  // to /api/transcribe. A simulated_transcript field is accepted for tests.
-  const transcript = body.simulated_transcript ?? metaMsg?.text?.body ?? '';
-  if (metaMsg.type === 'voice' && !transcript) {
-    reply('Your voice note is being transcribed by Voxtral — one moment.');
-    return sendJson(res, 200, { messages: out });
+  const identity = phoneIdentities[inbound.from] ?? { role: 'unknown' };
+  const out = [];
+  const reply = (text, buttons = null) => out.push(buildOutbound(inbound.from, text, buttons));
+
+  // Voice notes: download the audio and transcribe with Voxtral (live mode).
+  // A simulated_transcript field is accepted for tests and scripted demos.
+  let transcript = body.simulated_transcript ?? inbound.text ?? '';
+  if (inbound.kind === 'voice' && !transcript) {
+    if (isLive() && inbound.mediaId && process.env.WHATSAPP_TOKEN) {
+      try {
+        const audioBase64 = await fetchMediaBase64(inbound.mediaId, { token: process.env.WHATSAPP_TOKEN });
+        transcript = await mistral.transcribe({ audioBase64, mimeType: 'audio/ogg', filename: 'whatsapp.ogg' });
+      } catch (e) {
+        console.error('voice transcription failed:', e.message);
+        return sendJson(res, 200, {
+          messages: [buildOutbound(inbound.from, 'I could not transcribe that voice note — could you type it instead?')],
+        });
+      }
+    } else {
+      return sendJson(res, 200, {
+        messages: [buildOutbound(inbound.from, 'Voice notes need a Mistral key and WhatsApp credentials — type your note and I will handle it the same way.')],
+      });
+    }
   }
 
   if (identity.role === 'organiser') {
-    const created = await missionFromVoiceNote({ transcript });
-    const mission = createMission(created);
-    reply(`Mission created: ${mission.need}. Your network agent is negotiating with shortlisted alumni now — watch the web module for the live log.`);
+    const mission = createMission(await missionFromVoiceNote({ transcript }));
+    reply(`Mission created: ${mission.need}, ${fmtWhenStatic(mission.when)}.\nYour network agent is negotiating with shortlisted alumni now, watch the web module for the live log.`);
   } else if (identity.role === 'student') {
     const result = handleAsk({ question: transcript, askerId: identity.id });
     if (result.source === 'library') {
-      reply(`Your question has been answered before — here is the brief from the library, credited to ${result.entry.authors.join(' and ')}:\n\n${result.entry.brief}`, [{ id: 'follow_up', title: 'Follow up with an author' }]);
+      reply(`Your question has been answered before, here is the brief from the library, credited to ${result.entry.authors.join(' and ')}:\n\n${result.entry.brief}`, [{ id: 'follow_up', title: 'Follow up with an author' }]);
     } else {
-      reply(`Your question went to ${result.routed.length} alumni who give on this topic. Voice notes are coming back — you will get one merged brief, credited to each author.`);
+      reply(`Your question went to ${result.routed.length} alumni who give on this topic. Voice notes are coming back, you will get one merged brief, credited to each author.`);
     }
   } else if (identity.role === 'alum') {
     const pendingKey = [...pendingCards.keys()].find((k) => k.endsWith(`:${identity.id}`));
@@ -687,18 +734,33 @@ async function whatsappWebhook(body, res) {
       const decision = decideFromHumanReply({ reply: transcript, pendingBrief: { slot: mission?.when } });
       pending.resolve(decision);
       reply(decision.decision === 'accept'
-        ? `Recorded — you're booked${decision.constraint ? `, ${decision.constraint}` : ''}. Calendar invite sent.`
-        : 'Recorded — your agent politely declined on your behalf.');
+        ? `Recorded, you're booked${decision.constraint ? `, ${decision.constraint}` : ''}. Calendar invite sent.`
+        : 'Recorded, your agent politely declined on your behalf.');
     } else {
       reply('Your giving policy is active. I only bring you requests that fit it.');
     }
   } else {
-    reply('This demo number is registered to a fictional member. Join Relais with HEC Alumni to get your own agent.');
+    reply('This number belongs to a demo member. Registered phones reach the organiser, student or alum agents.');
   }
-  return sendJson(res, 200, { messages: out });
+
+  // Demo mode returns the messages; configured mode sends them via Meta.
+  if (whatsappConfigured()) {
+    try {
+      await sendMessages({ token: process.env.WHATSAPP_TOKEN, phoneNumberId: process.env.WHATSAPP_PHONE_NUMBER_ID, messages: out });
+    } catch (e) {
+      console.error('whatsapp send failed:', e.message);
+    }
+  }
+  return sendJson(res, 200, { sent: whatsappConfigured(), messages: out });
+}
+
+function fmtWhenStatic(iso) {
+  if (!iso) return 'time to be confirmed';
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? iso : d.toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 }
 
 server.listen(PORT, () => {
   console.log(`Relais is running on http://localhost:${PORT}`);
-  console.log(`Mode: ${mode()}${isLive() ? '' : ' — set MISTRAL_API_KEY (or use Settings) for live model calls'}`);
+  console.log(`Mode: ${mode()}${isLive() ? '' : ', set MISTRAL_API_KEY (or use Settings) for live model calls'}`);
 });

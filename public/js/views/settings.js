@@ -1,4 +1,4 @@
-// Settings — model mode, API key, model IDs.
+// Settings, model mode, API key, model IDs.
 
 import { getJson, postJson, escapeHtml } from '../api.js';
 import { refreshBootstrap } from '../app.js';
@@ -9,7 +9,7 @@ export async function renderSettings(stage) {
     <div class="reveal reveal-1">
       <p class="kicker">Settings · Mistral</p>
       <h1 class="display">Simulated today, <em>live the moment a key arrives.</em></h1>
-      <p class="lede">The demo runs deterministic agents so it works offline. Add a Mistral API key and the same flows call Voxtral for voice, Mistral Medium with structured output for parsing, and Mistral OCR for PDFs. The key is stored server-side — it never reaches a browser.</p>
+      <p class="lede">The demo runs deterministic agents so it works offline. Add a Mistral API key and the same flows call Voxtral for voice, Mistral Medium with structured output for parsing, and Mistral OCR for PDFs. The key is stored server-side, it never reaches a browser.</p>
     </div>
 
     <div class="grid cols-2 reveal reveal-2">
@@ -36,12 +36,12 @@ export async function renderSettings(stage) {
 
     <div class="card reveal reveal-3" style="margin-top:14px">
       <div class="card-title">Open questions for Mistral</div>
-      <p class="card-sub">from the handover document — feedback welcome</p>
+      <p class="card-sub">from the handover document, feedback welcome</p>
       <div style="display:flex; flex-direction:column; gap:8px; font-size:13.5px; color:var(--ink-2)">
         <div>1 · One Agents API agent per member, or one shared alumni agent that loads each policy at call time? We lean toward the second at 80,000 members.</div>
-        <div>2 · Voxtral Mini Transcribe V2 for mixed French–English voice notes — and which settings help?</div>
+        <div>2 · Voxtral Mini Transcribe V2 for mixed French–English voice notes, and which settings help?</div>
         <div>3 · Data residency: what Mistral offers an EU association for in-region inference, and when open weights on its own servers make more sense.</div>
-        <div>4 · Whether Mistral Medium 3.5 is the right default for policy decisions, or a smaller model would do — and the per-token price.</div>
+        <div>4 · Whether Mistral Medium 3.5 is the right default for policy decisions, or a smaller model would do, and the per-token price.</div>
         <div>5 · API credits and a contact for a six-month pilot with HEC Alumni.</div>
       </div>
     </div>

@@ -1,4 +1,4 @@
-// Relais web module — shell and hash router.
+// Relais web module, shell and hash router.
 
 import { getJson } from './api.js';
 import { initPhone, openPhone } from './phone.js';

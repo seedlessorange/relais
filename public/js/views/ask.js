@@ -1,4 +1,4 @@
-// Ask the network — questions, answers, and a reason to answer.
+// Ask the network, questions, answers, and a reason to answer.
 
 import { postJson, escapeHtml, prettyJson, waveHtml, hashOf, playVoice } from '../api.js';
 import { ensureBootstrap } from '../app.js';
@@ -9,7 +9,7 @@ export async function renderAsk(stage) {
     <div class="reveal reveal-1">
       <p class="kicker">Ask the network</p>
       <h1 class="display">One question, three voice notes, <em>one brief that credits its authors.</em></h1>
-      <p class="lede">The library is checked first — a fitting past answer arrives at once, with its author named. Otherwise the question goes to three alumni whose giving policy covers the topic, and their voice notes are merged into one brief. Nobody is blocked from asking; answering earns credit, and members with credit get their own questions answered first.</p>
+      <p class="lede">The library is checked first, a fitting past answer arrives at once, with its author named. Otherwise the question goes to three alumni whose giving policy covers the topic, and their voice notes are merged into one brief. Nobody is blocked from asking; answering earns credit, and members with credit get their own questions answered first.</p>
     </div>
 
     <div class="grid cols-2 reveal reveal-2" style="grid-template-columns: 5fr 7fr; align-items:start">
@@ -66,7 +66,7 @@ async function ask(input) {
       </div>
       <div style="margin-top:12px"><button class="btn btn-ghost btn-sm" id="follow-up">Follow up with ${escapeHtml(result.entry.authors[0].split(' ')[0])}</button></div>`;
     document.getElementById('follow-up').addEventListener('click', () => {
-      resultEl.insertAdjacentHTML('beforeend', `<p class="card-sub" style="margin-top:10px">Follow-up sent — ${escapeHtml(result.entry.authors[0].split(' ')[0])}'s agent will propose a moment that fits both policies.</p>`);
+      resultEl.insertAdjacentHTML('beforeend', `<p class="card-sub" style="margin-top:10px">Follow-up sent, ${escapeHtml(result.entry.authors[0].split(' ')[0])}'s agent will propose a moment that fits both policies.</p>`);
     });
     return;
   }
@@ -74,7 +74,7 @@ async function ask(input) {
   // Routed: reveal the three voice notes arriving, then the merged brief.
   resultEl.innerHTML = `
     <div class="chip vermillion dot" style="margin-bottom:10px">routed · three alumni</div>
-    <div class="card-title">Nothing in the library fits — your question is with</div>
+    <div class="card-title">Nothing in the library fits, your question is with</div>
     <p class="card-sub">only policies that include answering questions on this topic, within this month's budget</p>
     <div class="reply-stack" id="reply-stack"></div>`;
   const stack = document.getElementById('reply-stack');
@@ -120,7 +120,7 @@ async function ask(input) {
       shapeEl.hidden = false;
       const permitted = (result.brief.library_ok ?? []).every(Boolean);
       shapeEl.innerHTML = `
-        <div class="card-title">Joined the library ${permitted ? '— with every author\'s permission' : '— private parts dropped'}</div>
+        <div class="card-title">Joined the library ${permitted ? ', with every author\'s permission' : ', private parts dropped'}</div>
         <p class="card-sub">answer brief · data shape from the handover</p>
         <div class="json">${prettyJson({
           question_id: entry.question_id ?? result.question_id,

@@ -46,23 +46,30 @@ function renderPersona() {
   if (persona === 'organiser') {
     contactEl.textContent = 'Relais · organiser';
     presenceEl.textContent = 'network agent · online';
-    system('You are the Vibeathon team (fictional). Send a voice note to start a mission — your network agent does the rest.');
+    system('You are the Vibeathon team (fictional). Send a voice note to start a mission, your network agent does the rest.');
     for (const preset of presets.missionVoiceNotes) {
-      chip(preset.label, () => sendMissionVoiceNote(preset));
+      chip(voiceLabel(preset), () => sendMissionVoiceNote(preset));
     }
   } else if (persona === 'student') {
     contactEl.textContent = 'Relais · student';
     presenceEl.textContent = 'answers agent · online';
-    system('You are Diego Almeida, MBA 2027 (fictional). Ask the network by voice — check the library first, then three alumni.');
+    system('You are Diego Almeida, MBA 2027 (fictional). Ask the network by voice, check the library first, then three alumni.');
     for (const preset of presets.questions) {
-      chip(preset.label, () => sendQuestion(preset));
+      chip(voiceLabel(preset), () => sendQuestion(preset));
     }
   } else {
     contactEl.textContent = 'Relais · your agent';
     presenceEl.textContent = 'Hugo Mercier · giving policy active';
     system('You are Hugo Mercier (fictional). Your agent only brings you requests that fit your giving policy.');
-    note('No pending requests right now. Run a mission from the Missions view — one of the briefs will arrive here as a card.');
+    note('No pending requests right now. Run a mission from the Missions view, one of the briefs will arrive here as a card.');
   }
+}
+
+// A preset button shows what the voice note says, so two presets never look alike.
+function voiceLabel(preset) {
+  const text = (preset.transcript ?? preset.question ?? preset.text ?? '').trim();
+  if (!text) return preset.label;
+  return `Voice note: "${text.length > 40 ? `${text.slice(0, 40).trimEnd()}...` : text}"`;
 }
 
 // ----------------------------------------------------------------- widgets
@@ -138,7 +145,7 @@ async function sendMissionVoiceNote(preset) {
   const mission = await postJson('/api/missions', { preset_id: preset.id });
   textMessage({
     direction: 'in', name: 'Relais',
-    text: `Mission created: ${mission.need}, ${fmtWhen(mission.when)}.\nYour network agent is negotiating with shortlisted alumni now — the web module streams the log.`,
+    text: `Mission created: ${mission.need}, ${fmtWhen(mission.when)}.\nYour network agent is negotiating with shortlisted alumni now, the web module streams the log.`,
   });
   window.dispatchEvent(new CustomEvent('relais:mission', { detail: { id: mission.mission_id } }));
 }
@@ -152,11 +159,11 @@ async function sendQuestion(preset) {
     textMessage({
       direction: 'in', name: 'Relais',
       text: `Your question has been answered before. From the library, credited to ${result.entry.authors.join(' and ')}:\n\n${result.entry.brief}`,
-      buttons: [{ title: 'Follow up with an author', onClick: () => textMessage({ direction: 'in', name: 'Relais', text: 'Your follow-up went to the author — their agent will bring you a time that fits both policies.' }) }],
+      buttons: [{ title: 'Follow up with an author', onClick: () => textMessage({ direction: 'in', name: 'Relais', text: 'Your follow-up went to the author, their agent will bring you a time that fits both policies.' }) }],
     });
   } else {
     const names = result.routed.map((r) => r.alum.name.split(' ')[0]).join(', ');
-    textMessage({ direction: 'in', name: 'Relais', text: `Nothing in the library fits yet — your question went to ${names}. Their voice notes are coming back.` });
+    textMessage({ direction: 'in', name: 'Relais', text: `Nothing in the library fits yet, your question went to ${names}. Their voice notes are coming back.` });
     for (const r of result.routed) {
       await delay(900);
       voiceMessage({ direction: 'in', name: r.alum.name, transcript: r.reply.transcript, seconds: r.reply.duration_seconds });
@@ -186,16 +193,16 @@ function rateRow(result, afterEl) {
     </div>`;
   row.querySelector('[data-r="5"]').addEventListener('click', () => {
     postJson(`/api/rate/${result.question_id}`, { rating: 5 });
-    row.querySelector('.wa-buttons').replaceWith(Object.assign(document.createElement('div'), { textContent: 'Rated 5 — thank you. With the authors\' permission, this answer joins the library.' }));
+    row.querySelector('.wa-buttons').replaceWith(Object.assign(document.createElement('div'), { textContent: 'Rated 5, thank you. With the authors\' permission, this answer joins the library.' }));
     maybeAddToLibrary(result);
   });
   row.querySelector('[data-r="3"]').addEventListener('click', () => {
     postJson(`/api/rate/${result.question_id}`, { rating: 3 });
-    row.querySelector('.wa-buttons').replaceWith(Object.assign(document.createElement('div'), { textContent: 'Rated 3 — noted.' }));
+    row.querySelector('.wa-buttons').replaceWith(Object.assign(document.createElement('div'), { textContent: 'Rated 3, noted.' }));
   });
   row.querySelector('[data-r="1"]').addEventListener('click', () => {
     postJson(`/api/rate/${result.question_id}`, { rating: 1 });
-    row.querySelector('.wa-buttons').replaceWith(Object.assign(document.createElement('div'), { textContent: 'Sorry about that — your rating helps routing.' }));
+    row.querySelector('.wa-buttons').replaceWith(Object.assign(document.createElement('div'), { textContent: 'Sorry about that, your rating helps routing.' }));
   });
   threadEl.appendChild(row);
   threadEl.scrollTo({ top: threadEl.scrollHeight, behavior: 'smooth' });
@@ -208,7 +215,7 @@ async function maybeAddToLibrary(result) {
     await postJson(`/api/rate/${result.question_id}/library`, {});
     textMessage({ direction: 'in', name: 'Relais', text: 'Added to the library, credited to its authors. The next member with this question is answered instantly.' });
   } else {
-    textMessage({ direction: 'in', name: 'Relais', text: 'One author preferred to stay off the record — the library version keeps only what its authors permitted.' });
+    textMessage({ direction: 'in', name: 'Relais', text: 'One author preferred to stay off the record, the library version keeps only what its authors permitted.' });
     await postJson(`/api/rate/${result.question_id}/library`, {});
   }
 }
@@ -231,7 +238,7 @@ function renderOrganiserEvent(event) {
   if (event.type === 'booked') {
     textMessage({
       direction: 'in', name: 'Relais',
-      text: `${event.booking.name} is confirmed${event.booking.constraint ? ` (${event.booking.constraint})` : ''} — ${fmtWhen(event.booking.slot)}.`,
+      text: `${event.booking.name} is confirmed${event.booking.constraint ? ` (${event.booking.constraint})` : ''}, ${fmtWhen(event.booking.slot)}.`,
     });
   } else if (event.type === 'mission_complete') {
     textMessage({
@@ -239,7 +246,7 @@ function renderOrganiserEvent(event) {
       text: `Mission complete: ${event.status.replace(/_/g, ' ')}. Calendar invites sent to both sides; a one-tap check-in will follow each meeting.`,
     });
   } else if (event.type === 'escalated') {
-    textMessage({ direction: 'in', name: 'Relais', text: `${event.name} passed the request to their human — it is unusual (hiring, investment or press).` });
+    textMessage({ direction: 'in', name: 'Relais', text: `${event.name} passed the request to their human, it is unusual (hiring, investment or press).` });
   }
 }
 
@@ -254,7 +261,7 @@ function renderAlumEvent(missionId, event) {
         { title: 'Decline', onClick: () => sendAlumReply(missionId, 'Sorry, I can\'t make it this time.') },
       ],
     });
-    system('Answer by voice — your agent records the constraint and books for you.');
+    system('Answer by voice, your agent records the constraint and books for you.');
     showAlumVoicePresets(missionId);
   }
 }

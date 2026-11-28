@@ -65,7 +65,7 @@ const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const FORMATS = ['20 min video', '30 min video', 'coffee in person', 'call on request', 'voice note reply'];
 const NEVER = ['recruiting asks', 'investment pitches', 'press requests', 'sales pitches', 'none'];
 
-// IDs reserved for the hand-crafted demo alumni — never handed out twice.
+// IDs reserved for the hand-crafted demo alumni, never handed out twice.
 const RESERVED_IDS = ['a-0077', 'a-0142', 'a-0310', 'a-0055', 'a-0019', 'a-0026', 'a-0033', 'a-0008', 'a-0021'];
 
 const idPool = [];
@@ -287,7 +287,7 @@ const library = [
     question: 'How do I prepare for a first-round interview with a French consulting firm?',
     topics: ['consulting', 'careers'],
     brief:
-      'Three alumni converge on this: (1) structure beats content — rehearse a top-down, MECE answer out loud, in French if the interview is in French, because fluency of structure is what partners listen for; (2) read the firm\'s last two public studies and quote one number, which signals genuine interest; (3) prepare a "spike" story — one domain where you are demonstrably stronger than your peers — because generalists are filtered last. Inès adds that mocking the interview twice with a classmate is worth more than any prep book.',
+      'Three alumni converge on this: (1) structure beats content, rehearse a top-down, MECE answer out loud, in French if the interview is in French, because fluency of structure is what partners listen for; (2) read the firm\'s last two public studies and quote one number, which signals genuine interest; (3) prepare a "spike" story, one domain where you are demonstrably stronger than your peers, because generalists are filtered last. Inès adds that mocking the interview twice with a classmate is worth more than any prep book.',
     authors: ['a-0019', 'a-0026', 'a-0142'].filter((id) => byId[id]).map((id) => byId[id].name),
     author_ids: ['a-0019', 'a-0026', 'a-0142'],
     added_at: '2026-09-14',
@@ -299,7 +299,7 @@ const library = [
     question: 'Is it worth doing an MBA abroad when my employer offers a sponsored part-time option?',
     topics: ['careers'],
     brief:
-      'The consensus among the three alumni: the network you buy with an MBA is geographic — if the roles you want next are in another country, go there in person; if you want to keep your current job trajectory, the part-time option plus a deliberate community effort (chapters, mentoring) gets 80% of the value. Hugo\'s counterpoint: he switched country and says the first six months of a full-time programme were the fastest trust-building of his career.',
+      'The consensus among the three alumni: the network you buy with an MBA is geographic, if the roles you want next are in another country, go there in person; if you want to keep your current job trajectory, the part-time option plus a deliberate community effort (chapters, mentoring) gets 80% of the value. Hugo\'s counterpoint: he switched country and says the first six months of a full-time programme were the fastest trust-building of his career.',
     authors: ['a-0310', 'a-0055'].map((id) => byId[id].name),
     author_ids: ['a-0310', 'a-0055'],
     added_at: '2026-10-02',
@@ -311,7 +311,7 @@ const library = [
     question: 'What should a first-time founder in France know about the BPI French Tech grant?',
     topics: ['entrepreneurship', 'fintech'],
     brief:
-      'Guillaume, who went through it: apply before you incorporate is impossible, but apply within the first year — the jury weights novelty over revenue. Budget eight weeks of paperwork, and ask your accountant for the "statut JEI" first, since it unlocks tax relief that stacks with the grant. He adds that the regional committee sometimes moves faster than the national one.',
+      'Guillaume, who went through it: apply before you incorporate is impossible, but apply within the first year, the jury weights novelty over revenue. Budget eight weeks of paperwork, and ask your accountant for the "statut JEI" first, since it unlocks tax relief that stacks with the grant. He adds that the regional committee sometimes moves faster than the national one.',
     authors: ['a-0026'].map((id) => byId[id].name),
     author_ids: ['a-0026'],
     added_at: '2026-10-21',
@@ -326,7 +326,7 @@ const library = [
 // ---------------------------------------------------------------------------
 const linkedinSync = {
   alum_id: 'a-0021',
-  source: 'LinkedIn Member Data Portability API — changelog window 28 days',
+  source: 'LinkedIn Member Data Portability API, changelog window 28 days',
   snapshot: {
     full_name: 'Camille Bonnet',
     headline: 'Senior Product Manager at Nimbus Pay',

@@ -1,4 +1,4 @@
-// Home — the member's current mode decides the arrangement.
+// Home, the member's current mode decides the arrangement.
 
 import { escapeHtml, fmtWhen } from '../api.js';
 import { ensureBootstrap } from '../app.js';
@@ -10,11 +10,11 @@ export async function renderHome(stage) {
     <div class="reveal reveal-1">
       <p class="kicker">Relais · working name</p>
       <h1 class="display">The network answers, <em>when you ask it the right way.</em></h1>
-      <p class="lede">80,000 graduates, 152 countries — and no way to tell who would take a call. Relais adds the missing signal: a giving policy set once by voice, agents that negotiate inside it, and answers that credit their authors.</p>
+      <p class="lede">80,000 graduates, 152 countries, and no way to tell who would take a call. Relais adds the missing signal: a giving policy set once by voice, agents that negotiate inside it, and answers that credit their authors.</p>
     </div>
 
     <div class="grid cols-3 reveal reveal-2" id="mode-grid">
-      ${modeCard('asking', 'You need something', 'Ask the network a question, or send a mission — three lines, by voice.', 'Ask the network →', '#/ask')}
+      ${modeCard('asking', 'You need something', 'Ask the network a question, or send a mission, three lines, by voice.', 'Ask the network →', '#/ask')}
       ${modeCard('giving', 'You give something', 'Your policy card says what you offer and how often. Requests that fit it reach you; the rest never do.', 'See your policy →', '#/directory')}
       ${modeCard('organising', 'You run something', 'Judges, speakers, panels: state the need once by voice and watch agents staff it inside every policy.', 'Run a mission →', '#/missions')}
     </div>
@@ -23,7 +23,7 @@ export async function renderHome(stage) {
     <div class="agent-grid reveal reveal-3">
       <div class="agent-card"><h3>Profile agent</h3><p>Syncs LinkedIn changes into the HEC profile, writes one sentence about what changed, and spots life moments.</p><div class="agent-model">mistral-ocr-latest · voxtral</div></div>
       <div class="agent-card network"><h3>Network agent</h3><p>Runs missions and negotiates: shortlists at most six, writes a three-line brief, stops when the need is met.</p><div class="agent-model">mistral-medium-latest · function calling</div></div>
-      <div class="agent-card"><h3>Alumni agents</h3><p>One per alum, answers only from its owner's policy — accept, counter, decline politely, or pass to the human.</p><div class="agent-model">policy-deciding · deterministic</div></div>
+      <div class="agent-card"><h3>Alumni agents</h3><p>One per alum, answers only from its owner's policy, accept, counter, decline politely, or pass to the human.</p><div class="agent-model">policy-deciding · deterministic</div></div>
       <div class="agent-card"><h3>Answers agent</h3><p>Checks the library first, routes new questions to three matching alumni, merges replies with credit.</p><div class="agent-model">mistral-medium-latest · embeddings</div></div>
     </div>
 
@@ -44,7 +44,7 @@ export async function renderHome(stage) {
 
     <h2 class="section reveal reveal-3"><span class="section-rule"></span>What a pilot would measure</h2>
     <div class="metrics reveal reveal-3">
-      ${metric(m.meetings_that_happened, 'meetings that happened and helped', 'one-tap check-in after each meeting — the headline number')}
+      ${metric(m.meetings_that_happened, 'meetings that happened and helped', 'one-tap check-in after each meeting, the headline number')}
       ${metric(Math.round(m.reply_rate_72h * 100) + '<small>%</small>', 'reply rate within 72 hours', 'on asks and questions, from Relais logs')}
       ${metric(m.library_reuses, 'library answers reused', 'an answer given once keeps helping')}
       ${metric(m.answers_given, 'answers given by alumni', 'each one earns credit in the give-and-get ledger')}

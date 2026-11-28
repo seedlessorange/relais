@@ -1,4 +1,4 @@
-// Profile sync — the profile that keeps itself current.
+// Profile sync, the profile that keeps itself current.
 
 import { getJson, postJson, escapeHtml, fmtWhen } from '../api.js';
 
@@ -11,7 +11,7 @@ export async function renderProfile(stage) {
     <div class="reveal reveal-1">
       <p class="kicker">Profile agent · LinkedIn sync</p>
       <h1 class="display">The member updates LinkedIn. <em>Their HEC profile follows.</em></h1>
-      <p class="lede">With one consent, Relais reads the member's LinkedIn changes through the Member Data Portability API — or a PDF export read by Mistral OCR — applies them to the HEC profile, and writes one sentence about what changed. Every change can be undone in one tap. Nothing is inferred.</p>
+      <p class="lede">With one consent, Relais reads the member's LinkedIn changes through the Member Data Portability API, or a PDF export read by Mistral OCR, applies them to the HEC profile, and writes one sentence about what changed. Every change can be undone in one tap. Nothing is inferred.</p>
     </div>
 
     <div class="grid cols-2 reveal reveal-2">
@@ -22,7 +22,7 @@ export async function renderProfile(stage) {
         </div>
         <p class="card-sub">A current MBA student's directory entry, as the platform shows it.</p>
         <div id="profile-fields"></div>
-        <p class="card-sub" style="margin-top:12px">Twelve privacy settings decide who sees this data. None of them records what the member is open to — that is the giving policy's job.</p>
+        <p class="card-sub" style="margin-top:12px">Twelve privacy settings decide who sees this data. None of them records what the member is open to, that is the giving policy's job.</p>
       </div>
 
       <div class="card">
@@ -81,7 +81,7 @@ export async function renderProfile(stage) {
     paintProfile(stale);
     document.getElementById('undo-btn').hidden = true;
     document.getElementById('wa-note').hidden = true;
-    document.getElementById('sync-note').innerHTML = '<p class="card-sub" style="margin:0">Changes undone — the HEC profile is back as it was.</p>';
+    document.getElementById('sync-note').innerHTML = '<p class="card-sub" style="margin:0">Changes undone, the HEC profile is back as it was.</p>';
   }
 }
 
@@ -90,13 +90,13 @@ function paintProfile(alum, changedFields) {
   const rows = [
     ['city', 'City', alum.city],
     ['status', 'Status', alum.status ?? 'Etudiant'],
-    ['role', 'Job title', alum.role || '— empty —'],
-    ['company', 'Company', alum.company || '— empty —'],
-    ['sector', 'Sector', alum.sector ?? '—'],
+    ['role', 'Job title', alum.role || 'Empty'],
+    ['company', 'Company', alum.company || 'Empty'],
+    ['sector', 'Sector', alum.sector ?? 'not set'],
   ];
   document.getElementById('profile-fields').innerHTML = rows.map(([field, label, value]) => {
     const fresh = changed.has(field);
-    const wasEmpty = field !== 'city' && (!value || value === '— empty —' || field === 'status');
+    const wasEmpty = field !== 'city' && (!value || value === 'Empty' || field === 'status');
     const cls = fresh ? 'fresh' : wasEmpty ? 'stale' : '';
     return `<div class="field-row">
       <span class="field-label">${label}</span>

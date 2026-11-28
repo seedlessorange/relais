@@ -1,4 +1,4 @@
-// Missions — voice note in, streamed negotiation out.
+// Missions, voice note in, streamed negotiation out.
 
 import { getJson, postJson, subscribeEvents, escapeHtml, prettyJson, fmtWhen, waveHtml, hashOf, playVoice } from '../api.js';
 import { ensureBootstrap } from '../app.js';
@@ -35,7 +35,7 @@ export async function renderMissions(stage) {
             <div class="card-title" id="log-title">Negotiation log</div>
             <div class="log-progress" id="log-progress"></div>
           </div>
-          <p class="card-sub" id="log-sub">Shortlist, three-line briefs, decisions from each alum's policy — streamed live.</p>
+          <p class="card-sub" id="log-sub">Shortlist, three-line briefs, decisions from each alum's policy, streamed live.</p>
           <div class="logfeed" id="logfeed"></div>
         </div>
         <div class="card" id="board" hidden></div>
@@ -87,7 +87,7 @@ async function runMission(input) {
     if (event.type === 'mission') {
       mission = event.mission;
       document.getElementById('log-title').textContent = `Negotiation log · ${mission.mission_id}`;
-      document.getElementById('log-sub').textContent = `${mission.need} — ${fmtWhen(mission.when)}`;
+      document.getElementById('log-sub').textContent = `${mission.need}, ${fmtWhen(mission.when)}`;
       paintProgress(0, mission.need_count);
     } else {
       paintEvent(event, mission?.need_count ?? created.need_count);
@@ -123,8 +123,8 @@ function paintEvent(event, needCount) {
   let reason = '';
   switch (event.type) {
     case 'shortlisted':
-      head = 'Network agent — shortlist';
-      body = `Six candidates, ranked by topic, city, language and remaining budget:\n${event.candidates.map((c) => `· ${c.name} — ${c.role}, ${c.city}`).join('\n')}`;
+      head = 'Network agent, shortlist';
+      body = `Six candidates, ranked by topic, city, language and remaining budget:\n${event.candidates.map((c) => `· ${c.name}, ${c.role}, ${c.city}`).join('\n')}`;
       reason = 'search_alumni → shortlist ≤ 6';
       break;
     case 'brief_sent':
@@ -135,7 +135,7 @@ function paintEvent(event, needCount) {
     case 'card_sent':
       head = `Card on WhatsApp → ${event.name}`;
       body = `${event.brief}\n\n${event.hint}`;
-      reason = 'unusual moment — the human decides';
+      reason = 'unusual moment, the human decides';
       break;
     case 'decision_accept':
     case 'decision_counter':
@@ -143,13 +143,13 @@ function paintEvent(event, needCount) {
     case 'decision_escalate':
     case 'decision_from_human': {
       const d = event.decision;
-      head = `${event.name} — ${d.decision}`;
+      head = `${event.name}, ${d.decision}`;
       body = d.message;
       reason = `reason_code: ${d.reason_code}${d.constraint ? ` · constraint: ${d.constraint}` : ''}`;
       break;
     }
     case 'booked':
-      head = `Booked — ${event.booking.name}`;
+      head = `Booked, ${event.booking.name}`;
       body = `${fmtWhen(event.booking.slot)}${event.booking.constraint ? ` · ${event.booking.constraint}` : ''}\nCalendar invite sent to both sides; contact details shared.`;
       reason = 'book_slot · counts against the monthly budget';
       if (needCount) {
@@ -158,13 +158,13 @@ function paintEvent(event, needCount) {
       }
       break;
     case 'escalated':
-      head = `${event.name} — passed to the human`;
+      head = `${event.name}, passed to the human`;
       body = event.decision.message;
       reason = 'hiring, investment or press requests always reach the member';
       break;
     case 'mission_complete':
       head = 'Mission complete';
-      body = `${event.status.replace(/_/g, ' ')} — negotiation closed.`;
+      body = `${event.status.replace(/_/g, ' ')}, negotiation closed.`;
       reason = `model mode: ${event.model ?? 'simulated'}`;
       paintBoardFromLog(event);
       break;
