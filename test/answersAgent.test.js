@@ -41,6 +41,18 @@ test('routeQuestion picks three alumni whose policy includes answering on the to
   }
 });
 
+test('routeQuestion prefers alumni in the city the question is about', () => {
+  const routed = routeQuestion({
+    question: 'How do I negotiate a first product manager offer in Madrid?',
+    topics: ['product', 'fintech'],
+    asker: { id: 's-0002', type: 'students', city: 'Madrid' },
+    alumni,
+  });
+  const names = routed.map((a) => `${a.name} (${a.city})`);
+  assert.ok(routed[0].city === 'Madrid' && routed[1].city === 'Madrid',
+    `the two Madrid fintech alumni should rank first, got: ${names.join(', ')}`);
+});
+
 test('mergeReplies produces one short brief that credits each author', () => {
   const replies = [
     { alum_id: 'a-0142', transcript: 'Ask for the scope in writing before you name a number: in Madrid fintech, the band is wide and scope is your leverage.', library_ok: true },

@@ -307,8 +307,11 @@ function addToLibrary(question_id) {
   if (!ask || ask.source !== 'routed') return null;
   const canned = store.cannedReplies[ask.preset_id] ?? [];
   const replies = ask.merged.authors.map((id) =>
-    canned.find((r) => r.alum_id === id) ?? { alum_id: id, transcript: '', library_ok: true }
+    canned.find((r) => r.alum_id === id) ?? { alum_id: id, transcript: '', library_ok: false }
   );
+  // An answer joins the library only with permission. If every author
+  // preferred to stay off the record, there is nothing to store.
+  if (!(ask.merged.library_ok ?? []).some(Boolean)) return null;
   // Rebuild the brief with only permitted contributions.
   const permitted = (ask.merged.library_ok ?? []).every(Boolean)
     ? ask.merged.brief
