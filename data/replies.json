@@ -22,6 +22,29 @@
       "library_ok": false
     }
   ],
+  "q-sales-france": [
+    {
+      "alum_id": "a-0026",
+      "name": "Guillaume Ferrand",
+      "duration_seconds": 29,
+      "transcript": "Hire someone who has already sold to French banks, not a strong generalist. Our cycles ran nine to twelve months, so ask each candidate to walk you through one deal they carried past procurement and compliance.",
+      "library_ok": true
+    },
+    {
+      "alum_id": "a-0005",
+      "name": "Lucas Fontaine",
+      "duration_seconds": 24,
+      "transcript": "When we entered France from Berlin, our mistake was sending a seller from the home team. Buyers wanted French, in person, in Paris. Hire locally, and keep a product person on call for the first three deals.",
+      "library_ok": true
+    },
+    {
+      "alum_id": "a-0028",
+      "name": "Karim Haddad",
+      "duration_seconds": 26,
+      "transcript": "Close your first two French customers yourselves before you hire. You will hear the real objections, and you can write the role and the targets around them instead of guessing.",
+      "library_ok": false
+    }
+  ],
   "_generic": [
     {
       "alum_id": null,

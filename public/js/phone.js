@@ -55,6 +55,7 @@ function renderPersona() {
     presenceEl.textContent = 'answers agent · online';
     system('You are Diego Almeida, MBA 2027 (fictional). Ask the network by voice, check the library first, then three alumni.');
     for (const preset of presets.questions) {
+      if (String(preset.asker_id ?? '').startsWith('a-')) continue; // an alum's question is not sent from the student's phone
       chip(voiceLabel(preset), () => sendQuestion(preset));
     }
   } else {

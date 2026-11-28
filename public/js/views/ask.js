@@ -36,6 +36,7 @@ export async function renderAsk(stage) {
   for (const preset of b.presets.questions) {
     const btn = document.createElement('button');
     btn.className = 'voice';
+    if (preset.caption) { const cap = document.createElement('div'); cap.className = 'voice-label'; cap.textContent = preset.caption; presetsEl.appendChild(cap); }
     btn.innerHTML = `<span class="voice-icon">▶</span>${waveHtml(hashOf(preset.id) + 3)}<span class="voice-meta">0:0${5 + (hashOf(preset.id) % 5)}</span>`;
     btn.addEventListener('click', () => { playVoice(btn, 8); ask({ preset_id: preset.id }); });
     presetsEl.appendChild(btn);

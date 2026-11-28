@@ -254,8 +254,11 @@ let askCounter = 200;
 function handleAsk({ question, presetId, askerId }) {
   const preset = presetId ? store.presets.questions.find((p) => p.id === presetId) : null;
   const text = preset?.question ?? question;
-  const asker = store.students.find((s) => s.id === (askerId ?? preset?.asker_id)) ?? { id: 's-0001', type: 'students' };
-  const askerWithType = { ...asker, type: 'students' };
+  const wantedAsker = askerId ?? preset?.asker_id;
+  // An alum can ask too: the member who gives is the same member who later needs advice.
+  const alumAsker = store.alumni.find((al) => al.id === wantedAsker);
+  const asker = store.students.find((s) => s.id === wantedAsker) ?? alumAsker ?? { id: 's-0001', type: 'students' };
+  const askerWithType = { ...asker, type: alumAsker ? 'alumni' : 'students' };
   const question_id = `q-${String(++askCounter).padStart(4, '0')}`;
 
   // 1. The library is checked first.
@@ -280,6 +283,8 @@ function handleAsk({ question, presetId, askerId }) {
   const recorded = canned
     .map((r) => store.alumni.find((al) => al.id === r.alum_id))
     .filter((al) => al?.policy && !al.policy.paused && al.policy.answers_questions !== false
+      && al.id !== askerWithType.id
+      && (al.policy.who_can_ask ?? []).includes(askerWithType.type)
       && (al.given_this_month ?? 0) < (al.policy.monthly_budget ?? 0));
   const routed = [...recorded, ...routedByPolicy.filter((al) => !recorded.includes(al))].slice(0, 3);
 

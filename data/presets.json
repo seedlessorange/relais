@@ -9,14 +9,20 @@
         "owner_type": "students",
         "type": "staff_event",
         "need": "5 judges, AI or finance, Saturday afternoon on campus",
-        "topics": ["AI", "finance"],
+        "topics": [
+          "AI",
+          "finance"
+        ],
         "when": "2026-11-28T15:00",
         "duration_hours": 3,
         "where": "HEC Paris, Jouy-en-Josas",
         "on_campus": true,
-        "languages": ["en"],
+        "languages": [
+          "en"
+        ],
         "need_count": 5
-      }
+      },
+      "caption": "VIBE club: five judges for Saturday"
     },
     {
       "id": "vn-madrid",
@@ -27,12 +33,44 @@
         "owner_type": "students",
         "type": "staff_event",
         "need": "2 alumni in product roles in fintech, for a Madrid panel",
-        "topics": ["product", "fintech"],
+        "topics": [
+          "product",
+          "fintech"
+        ],
         "when": "2026-12-08T19:00",
         "duration_hours": 1,
         "where": "Video call",
         "on_campus": false,
-        "languages": ["en", "es"],
+        "languages": [
+          "en",
+          "es"
+        ],
+        "need_count": 2
+      },
+      "caption": "VIBE club: two panel speakers in Madrid"
+    },
+    {
+      "id": "vn-coffee",
+      "label": "Student → coffee chats",
+      "caption": "Student, Clementine (MBA 2027): coffee chats that fit her goal",
+      "transcript": "After the MBA I want to move into product at a fintech, ideally in Madrid. Who should I talk to?",
+      "mission": {
+        "owner": "Clementine, MBA 2027,",
+        "owner_type": "students",
+        "type": "coffee_chat",
+        "need": "2 coffee chats with alumni in product at a fintech, ideally in Madrid",
+        "topics": [
+          "product",
+          "fintech"
+        ],
+        "when": "2026-12-01T18:00",
+        "duration_hours": 0.5,
+        "where": "Video call",
+        "on_campus": false,
+        "languages": [
+          "en",
+          "es"
+        ],
         "need_count": 2
       }
     }
@@ -42,17 +80,37 @@
       "id": "q-pm-madrid",
       "label": "Student → the network",
       "question": "How do I negotiate a first product manager offer in Madrid?",
-      "topics": ["product", "fintech"],
+      "topics": [
+        "product",
+        "fintech"
+      ],
       "asker_id": "s-0002",
-      "expected": "routed"
+      "expected": "routed",
+      "caption": "Student, Diego (MBA): negotiating a first offer"
     },
     {
       "id": "q-consulting",
       "label": "Student → the network",
       "question": "How should I prepare for a first-round interview with a French consulting firm?",
-      "topics": ["consulting", "careers"],
+      "topics": [
+        "consulting",
+        "careers"
+      ],
       "asker_id": "s-0003",
-      "expected": "library"
+      "expected": "library",
+      "caption": "Student, Anna: answered from the library"
+    },
+    {
+      "id": "q-sales-france",
+      "label": "Alum → the network",
+      "caption": "Alum, Inès Moreau (Head of Product, Madrid): a work problem",
+      "question": "We're launching in France next quarter. What should I know about hiring our first sales lead here?",
+      "topics": [
+        "fintech",
+        "entrepreneurship"
+      ],
+      "asker_id": "a-0142",
+      "expected": "routed"
     }
   ],
   "policyVoiceNotes": [
@@ -68,8 +126,20 @@
     }
   ],
   "alumReplies": [
-    { "id": "ar-until-five", "label": "Alum → voice reply", "transcript": "Yes, happy to judge, but only until five." },
-    { "id": "ar-count-me", "label": "Alum → voice reply", "transcript": "Count me in, see you Saturday." },
-    { "id": "ar-sorry", "label": "Alum → voice reply", "transcript": "Sorry, I can't make it this time." }
+    {
+      "id": "ar-until-five",
+      "label": "Alum → voice reply",
+      "transcript": "Yes, happy to judge, but only until five."
+    },
+    {
+      "id": "ar-count-me",
+      "label": "Alum → voice reply",
+      "transcript": "Count me in, see you Saturday."
+    },
+    {
+      "id": "ar-sorry",
+      "label": "Alum → voice reply",
+      "transcript": "Sorry, I can't make it this time."
+    }
   ]
 }

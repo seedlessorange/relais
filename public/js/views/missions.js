@@ -47,6 +47,7 @@ export async function renderMissions(stage) {
   for (const preset of b.presets.missionVoiceNotes) {
     const btn = document.createElement('button');
     btn.className = 'voice';
+    if (preset.caption) { const cap = document.createElement('div'); cap.className = 'voice-label'; cap.textContent = preset.caption; presetsEl.appendChild(cap); }
     btn.innerHTML = `<span class="voice-icon">▶</span>${waveHtml(hashOf(preset.id) + 7)}<span class="voice-meta">0:${String(10 + (hashOf(preset.id) % 9)).padStart(2, '0')}</span>`;
     btn.addEventListener('click', () => {
       playVoice(btn, 14);

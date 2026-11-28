@@ -186,7 +186,7 @@ a.btn { text-decoration: none; }
 .voice-wave i { width: 2.5px; border-radius: 2px; background: var(--ink-2); opacity: .55; }
 .voice.playing .voice-wave i { background: var(--vermillion-deep); opacity: .8; }
 .voice-meta { font-family: var(--mono); font-size: 10.5px; color: var(--ink-soft); white-space: nowrap; }
-.voice-label { font-size: 12px; font-weight: 600; margin-bottom: 6px; color: var(--ink-2); }
+.voice-label { font-size: 12px; font-weight: 600; margin-bottom: 0; margin-top: 6px; color: var(--ink-2); }
 
 /* ------------------------------ agent cards ---------------------------- */
 .agent-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
