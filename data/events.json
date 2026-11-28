@@ -1,0 +1,22 @@
+[
+  {
+    "event_id": "e-0001",
+    "title": "HEC Vibeathon 2026",
+    "type": "hackathon",
+    "when": "2026-11-28T15:00",
+    "where": "HEC Paris, Jouy-en-Josas",
+    "organiser": "club-vibe",
+    "need": {
+      "role": "judge",
+      "count": 5,
+      "topics": [
+        "AI",
+        "finance"
+      ],
+      "note": "AI or finance profiles welcome"
+    },
+    "language": [
+      "en"
+    ]
+  }
+]

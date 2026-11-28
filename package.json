@@ -1,0 +1,1 @@
+{"name":"relais","version":"0.1.0","type":"module","description":"Relais — an agent network for HEC Alumni, built on Mistral models","scripts":{"start":"node server.js","test":"node --test test/*.test.js","generate:data":"node tools/generate-data.mjs"}}

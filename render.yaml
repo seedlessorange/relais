@@ -1,0 +1,17 @@
+# Render deployment for Relais.
+# Push this repo to GitHub, create a new Web Service from it on render.com,
+# and set the MISTRAL_API_KEY environment variable in the dashboard.
+services:
+  - type: web
+    name: relais
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /api/metrics
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      # Set the real value in the Render dashboard — never in this file.
+      - key: MISTRAL_API_KEY
+        sync: false

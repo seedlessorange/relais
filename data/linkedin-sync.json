@@ -1,0 +1,43 @@
+{
+  "alum_id": "a-0021",
+  "source": "LinkedIn Member Data Portability API — changelog window 28 days",
+  "snapshot": {
+    "full_name": "Camille Bonnet",
+    "headline": "Senior Product Manager at Nimbus Pay",
+    "location": "Madrid, Spain",
+    "current_role": "Senior Product Manager",
+    "current_company": "Nimbus Pay",
+    "industry": "Financial services",
+    "since": "2026-10-01"
+  },
+  "changes": [
+    {
+      "field": "role",
+      "from": "",
+      "to": "Senior Product Manager",
+      "date": "2026-11-20",
+      "source": "LinkedIn"
+    },
+    {
+      "field": "company",
+      "from": "",
+      "to": "Nimbus Pay",
+      "date": "2026-11-20",
+      "source": "LinkedIn"
+    },
+    {
+      "field": "sector",
+      "from": null,
+      "to": "fintech",
+      "date": "2026-11-20",
+      "source": "LinkedIn"
+    },
+    {
+      "field": "status",
+      "from": "Etudiant",
+      "to": "Diplômée 2026",
+      "date": "2026-11-18",
+      "source": "LinkedIn"
+    }
+  ]
+}

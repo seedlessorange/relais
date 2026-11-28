@@ -1,0 +1,110 @@
+[
+  {
+    "id": "s-0001",
+    "name": "Léa Bonvalet",
+    "programme": "MSc Marketing",
+    "year": 2027,
+    "city": "Paris",
+    "asks": [
+      "careers",
+      "marketing"
+    ]
+  },
+  {
+    "id": "s-0002",
+    "name": "Diego Almeida",
+    "programme": "MBA",
+    "year": 2027,
+    "city": "Madrid",
+    "asks": [
+      "product",
+      "fintech"
+    ]
+  },
+  {
+    "id": "s-0003",
+    "name": "Anna Kovács",
+    "programme": "Grande Ecole",
+    "year": 2028,
+    "city": "Paris",
+    "asks": [
+      "consulting",
+      "careers"
+    ]
+  },
+  {
+    "id": "s-0004",
+    "name": "Ravi Patel",
+    "programme": "MSc Financial Economics",
+    "year": 2026,
+    "city": "London",
+    "asks": [
+      "finance",
+      "fintech"
+    ]
+  },
+  {
+    "id": "s-0005",
+    "name": "Chloé Bastien",
+    "programme": "MS Entrepreneurs",
+    "year": 2027,
+    "city": "Lyon",
+    "asks": [
+      "entrepreneurship"
+    ]
+  },
+  {
+    "id": "s-0006",
+    "name": "Jonas Weber",
+    "programme": "MSc Data Science for Business",
+    "year": 2028,
+    "city": "Berlin",
+    "asks": [
+      "AI",
+      "data"
+    ]
+  },
+  {
+    "id": "s-0007",
+    "name": "Aïcha Benkacem",
+    "programme": "Grande Ecole",
+    "year": 2027,
+    "city": "Casablanca",
+    "asks": [
+      "energy",
+      "careers"
+    ]
+  },
+  {
+    "id": "s-0008",
+    "name": "Marina Silva",
+    "programme": "MBA",
+    "year": 2026,
+    "city": "São Paulo",
+    "asks": [
+      "luxury",
+      "marketing"
+    ]
+  },
+  {
+    "id": "s-0009",
+    "name": "Kevin Zhao",
+    "programme": "MSc Financial Economics",
+    "year": 2027,
+    "city": "Singapore",
+    "asks": [
+      "finance"
+    ]
+  },
+  {
+    "id": "s-0010",
+    "name": "Solène Dubreuil",
+    "programme": "Grande Ecole",
+    "year": 2028,
+    "city": "Paris",
+    "asks": [
+      "media",
+      "careers"
+    ]
+  }
+]

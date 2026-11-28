@@ -1,0 +1,75 @@
+{
+  "missionVoiceNotes": [
+    {
+      "id": "vn-hackathon",
+      "label": "Organiser → mission",
+      "transcript": "Hi! We're the Vibeathon team. We still need five alumni judges for Saturday's hackathon on campus — people with an AI or finance background, Saturday afternoon from three to six at HEC. Can you find them for us? Thanks a lot!",
+      "mission": {
+        "owner": "club-vibe",
+        "owner_type": "students",
+        "type": "staff_event",
+        "need": "5 judges, AI or finance, Saturday afternoon on campus",
+        "topics": ["AI", "finance"],
+        "when": "2026-11-28T15:00",
+        "duration_hours": 3,
+        "where": "HEC Paris, Jouy-en-Josas",
+        "on_campus": true,
+        "languages": ["en"],
+        "need_count": 5
+      }
+    },
+    {
+      "id": "vn-madrid",
+      "label": "Organiser → mission",
+      "transcript": "We're putting together a panel in Madrid next month and need two alumni in product roles in fintech, ideally based in Spain, for a one-hour video call on a Tuesday evening.",
+      "mission": {
+        "owner": "club-vibe",
+        "owner_type": "students",
+        "type": "staff_event",
+        "need": "2 alumni in product roles in fintech, for a Madrid panel",
+        "topics": ["product", "fintech"],
+        "when": "2026-12-08T19:00",
+        "duration_hours": 1,
+        "where": "Video call",
+        "on_campus": false,
+        "languages": ["en", "es"],
+        "need_count": 2
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-pm-madrid",
+      "label": "Student → the network",
+      "question": "How do I negotiate a first product manager offer in Madrid?",
+      "topics": ["product", "fintech"],
+      "asker_id": "s-0002",
+      "expected": "routed"
+    },
+    {
+      "id": "q-consulting",
+      "label": "Student → the network",
+      "question": "How should I prepare for a first-round interview with a French consulting firm?",
+      "topics": ["consulting", "careers"],
+      "asker_id": "s-0003",
+      "expected": "library"
+    }
+  ],
+  "policyVoiceNotes": [
+    {
+      "id": "vn-policy-ines",
+      "label": "Alum → giving policy",
+      "transcript": "I can help students and fellow alumni with product and fintech questions, twice a month, in English or Spanish, twenty-minute video calls, Tuesdays and Saturdays, and never send me recruiting asks. My meeting link is cal dot example dot com slash ines."
+    },
+    {
+      "id": "vn-policy-short",
+      "label": "Alum → giving policy",
+      "transcript": "Happy to answer marketing questions from students."
+    }
+  ],
+  "alumReplies": [
+    { "id": "ar-until-five", "label": "Alum → voice reply", "transcript": "Yes, happy to judge, but only until five." },
+    { "id": "ar-count-me", "label": "Alum → voice reply", "transcript": "Count me in, see you Saturday." },
+    { "id": "ar-sorry", "label": "Alum → voice reply", "transcript": "Sorry, I can't make it this time." }
+  ]
+}

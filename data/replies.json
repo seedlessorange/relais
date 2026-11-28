@@ -1,0 +1,33 @@
+{
+  "q-pm-madrid": [
+    {
+      "alum_id": "a-0142",
+      "name": "Inès Moreau",
+      "duration_seconds": 27,
+      "transcript": "In Madrid fintech the bands are wide, so the scope is your leverage — get the product scope in writing before you name a number, and push for a signing bonus rather than a bigger base in year one.",
+      "library_ok": true
+    },
+    {
+      "alum_id": "a-0077",
+      "name": "Alejandro Ruiz",
+      "duration_seconds": 31,
+      "transcript": "Don't trade base for equity in a first PM role. If they insist, ask for the strike price and the last round's valuation before you sign anything.",
+      "library_ok": true
+    },
+    {
+      "alum_id": "a-0055",
+      "name": "Élodie Garnier",
+      "duration_seconds": 24,
+      "transcript": "Negotiate the title as well as the pay — senior versus plain Product Manager changes your next search, and titles moved more easily than salary in my last hire.",
+      "library_ok": false
+    }
+  ],
+  "_generic": [
+    {
+      "alum_id": null,
+      "duration_seconds": 22,
+      "transcript": "Happy to share what I've seen on this — the honest answer is that it depends on your scope, but the network will get you further than any single cold application.",
+      "library_ok": true
+    }
+  ]
+}
