@@ -16,6 +16,7 @@ import { applySync, undoSync } from './lib/agents/profileAgent.js';
 import { matchLibrary, routeQuestion, mergeReplies, buildLibraryBrief, tokenize } from './lib/agents/answersAgent.js';
 import { parsePolicyTranscript } from './lib/agents/policyParser.js';
 import { parseMissionTranscript } from './lib/agents/missionParser.js';
+import { portalLogin, portalMe, memberIdFromRequest, ACCOUNTS, DEMO_PASSWORD } from './lib/portal.js';
 import { createMistralClient, DEFAULT_MODELS } from './lib/mistral.js';
 import { verifyHub, signatureHeader, parseInbound, buildOutbound, sendMessages, fetchMediaBase64, whatsappConfigured } from './lib/whatsapp.js';
 
@@ -252,7 +253,12 @@ async function missionFromVoiceNote({ transcript, presetId }) {
 const KNOWN_TOPICS = ['product', 'fintech', 'AI', 'finance', 'careers', 'entrepreneurship', 'marketing', 'data', 'energy', 'luxury', 'consulting'];
 let askCounter = 200;
 function handleAsk({ question, presetId, askerId }) {
-  const preset = presetId ? store.presets.questions.find((p) => p.id === presetId) : null;
+  // A typed question that matches a recorded demo question gets its recorded answers too.
+  const typed = String(question ?? '').trim().toLowerCase();
+  const preset = presetId
+    ? store.presets.questions.find((p) => p.id === presetId)
+    : store.presets.questions.find((p) => typed && p.question.toLowerCase() === typed) ?? null;
+  if (preset && !presetId) presetId = preset.id;
   const text = preset?.question ?? question;
   const wantedAsker = askerId ?? preset?.asker_id;
   // An alum can ask too: the member who gives is the same member who later needs advice.
@@ -452,6 +458,14 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 200, list);
       }
       if (resource === 'asks') return sendJson(res, 200, store.asks);
+      // Member portal: demo accounts on fictional members, shown on the login page.
+      if (resource === 'portal' && sub === 'accounts') {
+        return sendJson(res, 200, { password: DEMO_PASSWORD, accounts: ACCOUNTS.map(({ email, label }) => ({ email, label })) });
+      }
+      if (resource === 'portal' && sub === 'me') {
+        const me = portalMe(store, memberIdFromRequest(req));
+        return me ? sendJson(res, 200, me) : sendJson(res, 401, { error: 'sign in first' });
+      }
       if (resource === 'library') return sendJson(res, 200, store.library);
       if (resource === 'webhook' && sub === 'whatsapp') {
         // Meta's subscription handshake: echo the challenge when the
@@ -483,6 +497,11 @@ const server = http.createServer(async (req, res) => {
     // ---------------- POST ----------------
     if (req.method === 'POST') {
       const body = await readBody(req);
+
+      if (resource === 'portal' && sub === 'login') {
+        const session = portalLogin(body);
+        return session ? sendJson(res, 200, session) : sendJson(res, 401, { error: 'Wrong email or password.' });
+      }
 
       if (resource === 'settings') {
         // When the key is set in the environment (public deployments), it
