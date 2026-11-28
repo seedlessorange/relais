@@ -65,10 +65,13 @@ const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const FORMATS = ['20 min video', '30 min video', 'coffee in person', 'call on request', 'voice note reply'];
 const NEVER = ['recruiting asks', 'investment pitches', 'press requests', 'sales pitches', 'none'];
 
+// IDs reserved for the hand-crafted demo alumni — never handed out twice.
+const RESERVED_IDS = ['a-0077', 'a-0142', 'a-0310', 'a-0055', 'a-0019', 'a-0026', 'a-0033', 'a-0008', 'a-0021'];
+
 const idPool = [];
 for (let i = 1; i <= 300 && idPool.length < 60; i++) {
   const id = `a-${String(i).padStart(4, '0')}`;
-  if (!['a-0077', 'a-0142', 'a-0310', 'a-0055'].includes(id)) idPool.push(id);
+  if (!RESERVED_IDS.includes(id)) idPool.push(id);
 }
 const nextId = () => idPool.shift();
 

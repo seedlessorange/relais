@@ -389,7 +389,7 @@
     "demo_role": "topic_mismatch"
   },
   {
-    "id": "a-0008",
+    "id": "a-0009",
     "name": "Pierre-Yves Castel",
     "class_year": 1995,
     "programme": "MBA",
@@ -437,7 +437,7 @@
     "demo_role": null
   },
   {
-    "id": "a-0009",
+    "id": "a-0010",
     "name": "Júlia Ferreira",
     "class_year": 2018,
     "programme": "MSc Data Science for Business",
@@ -486,7 +486,7 @@
     "demo_role": null
   },
   {
-    "id": "a-0010",
+    "id": "a-0011",
     "name": "Nikolai Ivanov",
     "class_year": 2023,
     "programme": "MBA",
@@ -534,7 +534,7 @@
     "demo_role": null
   },
   {
-    "id": "a-0011",
+    "id": "a-0012",
     "name": "Kwame Mensah",
     "class_year": 2023,
     "programme": "EMBA",
@@ -584,7 +584,7 @@
     "demo_role": null
   },
   {
-    "id": "a-0012",
+    "id": "a-0013",
     "name": "Yuki Tanaka",
     "class_year": 2018,
     "programme": "MSc Data Science for Business",
@@ -632,7 +632,7 @@
     "demo_role": null
   },
   {
-    "id": "a-0013",
+    "id": "a-0014",
     "name": "Marc-Antoine Dupuis",
     "class_year": 1996,
     "programme": "Grande Ecole",
@@ -681,7 +681,7 @@
     "demo_role": null
   },
   {
-    "id": "a-0014",
+    "id": "a-0015",
     "name": "Freya Nilsen",
     "class_year": 2021,
     "programme": "MSc Data Science for Business",
@@ -727,7 +727,7 @@
     "demo_role": null
   },
   {
-    "id": "a-0015",
+    "id": "a-0016",
     "name": "Isabela Costa",
     "class_year": 1997,
     "programme": "EMBA",
@@ -777,7 +777,7 @@
     "demo_role": null
   },
   {
-    "id": "a-0016",
+    "id": "a-0017",
     "name": "Nadia Cherif",
     "class_year": 2001,
     "programme": "MSc Financial Economics",
@@ -825,7 +825,7 @@
     "demo_role": null
   },
   {
-    "id": "a-0017",
+    "id": "a-0018",
     "name": "Oliver Brandt",
     "class_year": 2016,
     "programme": "MSc Financial Economics",
@@ -870,54 +870,6 @@
       "answers_given": 5,
       "meetings_hosted": 3,
       "credits": 4
-    },
-    "demo_role": null
-  },
-  {
-    "id": "a-0018",
-    "name": "Solène Pichon",
-    "class_year": 1999,
-    "programme": "MBA",
-    "city": "Zurich",
-    "country": "Switzerland",
-    "chapter": "Switzerland",
-    "sector": "energy",
-    "role": "Managing Director",
-    "company": "Prisme Media",
-    "languages": [
-      "en",
-      "fr"
-    ],
-    "policy": {
-      "topics": [
-        "AI",
-        "fintech"
-      ],
-      "who_can_ask": [
-        "alumni",
-        "students"
-      ],
-      "monthly_budget": 2,
-      "answers_questions": true,
-      "campus_events_per_term": 2,
-      "languages": [
-        "en"
-      ],
-      "format": "coffee in person",
-      "days": [
-        "Sun"
-      ],
-      "never": [
-        "press requests"
-      ],
-      "meeting_link": null,
-      "paused": false
-    },
-    "given_this_month": 1,
-    "ledger": {
-      "answers_given": 9,
-      "meetings_hosted": 1,
-      "credits": 7
     },
     "demo_role": null
   },
@@ -972,41 +924,38 @@
     "demo_role": "judge_decline_budget"
   },
   {
-    "id": "a-0019",
-    "name": "David Rosenblum",
-    "class_year": 2009,
-    "programme": "MSc Data Science for Business",
-    "city": "Singapore",
-    "country": "Singapore",
-    "chapter": "Singapore",
-    "sector": "AI",
-    "role": "Product Manager",
-    "company": "MistralWorks",
+    "id": "a-0020",
+    "name": "Solène Pichon",
+    "class_year": 1999,
+    "programme": "MBA",
+    "city": "Zurich",
+    "country": "Switzerland",
+    "chapter": "Switzerland",
+    "sector": "energy",
+    "role": "Managing Director",
+    "company": "Prisme Media",
     "languages": [
-      "en"
+      "en",
+      "fr"
     ],
     "policy": {
       "topics": [
-        "energy",
+        "AI",
         "fintech"
       ],
       "who_can_ask": [
-        "students",
-        "alumni"
+        "alumni",
+        "students"
       ],
       "monthly_budget": 2,
       "answers_questions": true,
-      "campus_events_per_term": 0,
+      "campus_events_per_term": 2,
       "languages": [
-        "en",
-        "fr",
-        "it"
+        "en"
       ],
-      "format": "call on request",
+      "format": "coffee in person",
       "days": [
-        "Sat",
-        "Thu",
-        "Mon"
+        "Sun"
       ],
       "never": [
         "press requests"
@@ -1014,60 +963,11 @@
       "meeting_link": null,
       "paused": false
     },
-    "given_this_month": 0,
-    "ledger": {
-      "answers_given": 14,
-      "meetings_hosted": 1,
-      "credits": 20
-    },
-    "demo_role": null
-  },
-  {
-    "id": "a-0020",
-    "name": "Anaïs Leclerc",
-    "class_year": 2012,
-    "programme": "MS Entrepreneurs",
-    "city": "São Paulo",
-    "country": "Brazil",
-    "chapter": "Brazil",
-    "sector": "health",
-    "role": "Head of Marketing",
-    "company": "Quartz Retail",
-    "languages": [
-      "en"
-    ],
-    "policy": {
-      "topics": [
-        "data",
-        "energy"
-      ],
-      "who_can_ask": [
-        "students"
-      ],
-      "monthly_budget": 2,
-      "answers_questions": true,
-      "campus_events_per_term": 1,
-      "languages": [
-        "en",
-        "fr"
-      ],
-      "format": "call on request",
-      "days": [
-        "Sun",
-        "Mon",
-        "Wed"
-      ],
-      "never": [
-        "sales pitches"
-      ],
-      "meeting_link": null,
-      "paused": false
-    },
-    "given_this_month": 0,
+    "given_this_month": 1,
     "ledger": {
       "answers_given": 9,
-      "meetings_hosted": 4,
-      "credits": 2
+      "meetings_hosted": 1,
+      "credits": 7
     },
     "demo_role": null
   },
@@ -1122,7 +1022,107 @@
     "demo_role": "stale_profile"
   },
   {
-    "id": "a-0021",
+    "id": "a-0022",
+    "name": "David Rosenblum",
+    "class_year": 2009,
+    "programme": "MSc Data Science for Business",
+    "city": "Singapore",
+    "country": "Singapore",
+    "chapter": "Singapore",
+    "sector": "AI",
+    "role": "Product Manager",
+    "company": "MistralWorks",
+    "languages": [
+      "en"
+    ],
+    "policy": {
+      "topics": [
+        "energy",
+        "fintech"
+      ],
+      "who_can_ask": [
+        "students",
+        "alumni"
+      ],
+      "monthly_budget": 2,
+      "answers_questions": true,
+      "campus_events_per_term": 0,
+      "languages": [
+        "en",
+        "fr",
+        "it"
+      ],
+      "format": "call on request",
+      "days": [
+        "Sat",
+        "Thu",
+        "Mon"
+      ],
+      "never": [
+        "press requests"
+      ],
+      "meeting_link": null,
+      "paused": false
+    },
+    "given_this_month": 0,
+    "ledger": {
+      "answers_given": 14,
+      "meetings_hosted": 1,
+      "credits": 20
+    },
+    "demo_role": null
+  },
+  {
+    "id": "a-0023",
+    "name": "Anaïs Leclerc",
+    "class_year": 2012,
+    "programme": "MS Entrepreneurs",
+    "city": "São Paulo",
+    "country": "Brazil",
+    "chapter": "Brazil",
+    "sector": "health",
+    "role": "Head of Marketing",
+    "company": "Quartz Retail",
+    "languages": [
+      "en"
+    ],
+    "policy": {
+      "topics": [
+        "data",
+        "energy"
+      ],
+      "who_can_ask": [
+        "students"
+      ],
+      "monthly_budget": 2,
+      "answers_questions": true,
+      "campus_events_per_term": 1,
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "format": "call on request",
+      "days": [
+        "Sun",
+        "Mon",
+        "Wed"
+      ],
+      "never": [
+        "sales pitches"
+      ],
+      "meeting_link": null,
+      "paused": false
+    },
+    "given_this_month": 0,
+    "ledger": {
+      "answers_given": 9,
+      "meetings_hosted": 4,
+      "credits": 2
+    },
+    "demo_role": null
+  },
+  {
+    "id": "a-0024",
     "name": "João Pereira",
     "class_year": 2010,
     "programme": "MSc Data Science for Business",
@@ -1170,7 +1170,7 @@
     "demo_role": null
   },
   {
-    "id": "a-0022",
+    "id": "a-0025",
     "name": "Mei-Ling Chau",
     "class_year": 2003,
     "programme": "EMBA",
@@ -1216,153 +1216,6 @@
       "answers_given": 15,
       "meetings_hosted": 5,
       "credits": 14
-    },
-    "demo_role": null
-  },
-  {
-    "id": "a-0023",
-    "name": "Ingrid Sørensen",
-    "class_year": 2005,
-    "programme": "MS Entrepreneurs",
-    "city": "London",
-    "country": "United Kingdom",
-    "chapter": "United Kingdom",
-    "sector": "luxury",
-    "role": "Head of Operations",
-    "company": "Lumen Analytics",
-    "languages": [
-      "en",
-      "fr"
-    ],
-    "policy": {
-      "topics": [
-        "careers"
-      ],
-      "who_can_ask": [
-        "alumni",
-        "students"
-      ],
-      "monthly_budget": 1,
-      "answers_questions": true,
-      "campus_events_per_term": 0,
-      "languages": [
-        "en"
-      ],
-      "format": "call on request",
-      "days": [
-        "Wed",
-        "Thu",
-        "Fri"
-      ],
-      "never": [
-        "none"
-      ],
-      "meeting_link": null,
-      "paused": false
-    },
-    "given_this_month": 0,
-    "ledger": {
-      "answers_given": 3,
-      "meetings_hosted": 7,
-      "credits": 5
-    },
-    "demo_role": null
-  },
-  {
-    "id": "a-0024",
-    "name": "Karim Haddad",
-    "class_year": 1999,
-    "programme": "MSc Data Science for Business",
-    "city": "Stockholm",
-    "country": "Sweden",
-    "chapter": "Sweden",
-    "sector": "media",
-    "role": "Investment Director",
-    "company": "Lumen Analytics",
-    "languages": [
-      "en"
-    ],
-    "policy": {
-      "topics": [
-        "marketing",
-        "fintech"
-      ],
-      "who_can_ask": [
-        "alumni"
-      ],
-      "monthly_budget": 3,
-      "answers_questions": true,
-      "campus_events_per_term": 1,
-      "languages": [
-        "en",
-        "ja"
-      ],
-      "format": "30 min video",
-      "days": [
-        "Thu",
-        "Tue",
-        "Wed"
-      ],
-      "never": [
-        "press requests"
-      ],
-      "meeting_link": null,
-      "paused": false
-    },
-    "given_this_month": 1,
-    "ledger": {
-      "answers_given": 7,
-      "meetings_hosted": 0,
-      "credits": 13
-    },
-    "demo_role": null
-  },
-  {
-    "id": "a-0025",
-    "name": "Sean O'Malley",
-    "class_year": 1997,
-    "programme": "EMBA",
-    "city": "Geneva",
-    "country": "Switzerland",
-    "chapter": "Switzerland",
-    "sector": "consulting",
-    "role": "Strategy Director",
-    "company": "Nimbus Pay",
-    "languages": [
-      "en",
-      "fr"
-    ],
-    "policy": {
-      "topics": [
-        "fintech",
-        "finance"
-      ],
-      "who_can_ask": [
-        "alumni"
-      ],
-      "monthly_budget": 2,
-      "answers_questions": true,
-      "campus_events_per_term": 0,
-      "languages": [
-        "en"
-      ],
-      "format": "voice note reply",
-      "days": [
-        "Wed",
-        "Fri",
-        "Sat"
-      ],
-      "never": [
-        "none"
-      ],
-      "meeting_link": null,
-      "paused": false
-    },
-    "given_this_month": 2,
-    "ledger": {
-      "answers_given": 15,
-      "meetings_hosted": 6,
-      "credits": 21
     },
     "demo_role": null
   },
@@ -1418,7 +1271,154 @@
     "demo_role": "judge_counter_video"
   },
   {
-    "id": "a-0026",
+    "id": "a-0027",
+    "name": "Ingrid Sørensen",
+    "class_year": 2005,
+    "programme": "MS Entrepreneurs",
+    "city": "London",
+    "country": "United Kingdom",
+    "chapter": "United Kingdom",
+    "sector": "luxury",
+    "role": "Head of Operations",
+    "company": "Lumen Analytics",
+    "languages": [
+      "en",
+      "fr"
+    ],
+    "policy": {
+      "topics": [
+        "careers"
+      ],
+      "who_can_ask": [
+        "alumni",
+        "students"
+      ],
+      "monthly_budget": 1,
+      "answers_questions": true,
+      "campus_events_per_term": 0,
+      "languages": [
+        "en"
+      ],
+      "format": "call on request",
+      "days": [
+        "Wed",
+        "Thu",
+        "Fri"
+      ],
+      "never": [
+        "none"
+      ],
+      "meeting_link": null,
+      "paused": false
+    },
+    "given_this_month": 0,
+    "ledger": {
+      "answers_given": 3,
+      "meetings_hosted": 7,
+      "credits": 5
+    },
+    "demo_role": null
+  },
+  {
+    "id": "a-0028",
+    "name": "Karim Haddad",
+    "class_year": 1999,
+    "programme": "MSc Data Science for Business",
+    "city": "Stockholm",
+    "country": "Sweden",
+    "chapter": "Sweden",
+    "sector": "media",
+    "role": "Investment Director",
+    "company": "Lumen Analytics",
+    "languages": [
+      "en"
+    ],
+    "policy": {
+      "topics": [
+        "marketing",
+        "fintech"
+      ],
+      "who_can_ask": [
+        "alumni"
+      ],
+      "monthly_budget": 3,
+      "answers_questions": true,
+      "campus_events_per_term": 1,
+      "languages": [
+        "en",
+        "ja"
+      ],
+      "format": "30 min video",
+      "days": [
+        "Thu",
+        "Tue",
+        "Wed"
+      ],
+      "never": [
+        "press requests"
+      ],
+      "meeting_link": null,
+      "paused": false
+    },
+    "given_this_month": 1,
+    "ledger": {
+      "answers_given": 7,
+      "meetings_hosted": 0,
+      "credits": 13
+    },
+    "demo_role": null
+  },
+  {
+    "id": "a-0029",
+    "name": "Sean O'Malley",
+    "class_year": 1997,
+    "programme": "EMBA",
+    "city": "Geneva",
+    "country": "Switzerland",
+    "chapter": "Switzerland",
+    "sector": "consulting",
+    "role": "Strategy Director",
+    "company": "Nimbus Pay",
+    "languages": [
+      "en",
+      "fr"
+    ],
+    "policy": {
+      "topics": [
+        "fintech",
+        "finance"
+      ],
+      "who_can_ask": [
+        "alumni"
+      ],
+      "monthly_budget": 2,
+      "answers_questions": true,
+      "campus_events_per_term": 0,
+      "languages": [
+        "en"
+      ],
+      "format": "voice note reply",
+      "days": [
+        "Wed",
+        "Fri",
+        "Sat"
+      ],
+      "never": [
+        "none"
+      ],
+      "meeting_link": null,
+      "paused": false
+    },
+    "given_this_month": 2,
+    "ledger": {
+      "answers_given": 15,
+      "meetings_hosted": 6,
+      "credits": 21
+    },
+    "demo_role": null
+  },
+  {
+    "id": "a-0030",
     "name": "Valentina Ricci",
     "class_year": 2011,
     "programme": "EMBA",
@@ -1467,7 +1467,7 @@
     "demo_role": null
   },
   {
-    "id": "a-0027",
+    "id": "a-0031",
     "name": "Étienne Bouvier",
     "class_year": 2000,
     "programme": "Grande Ecole",
@@ -1516,7 +1516,7 @@
     "demo_role": null
   },
   {
-    "id": "a-0028",
+    "id": "a-0032",
     "name": "Johan Vermeulen",
     "class_year": 2005,
     "programme": "MBA",
@@ -1559,204 +1559,6 @@
       "answers_given": 17,
       "meetings_hosted": 2,
       "credits": 24
-    },
-    "demo_role": null
-  },
-  {
-    "id": "a-0029",
-    "name": "Léa Vasseur",
-    "class_year": 2003,
-    "programme": "EMBA",
-    "city": "Montréal",
-    "country": "Canada",
-    "chapter": "Canada",
-    "sector": "consulting",
-    "role": "Head of Marketing",
-    "company": "MistralWorks",
-    "languages": [
-      "en",
-      "fr",
-      "ar"
-    ],
-    "policy": {
-      "topics": [
-        "luxury",
-        "AI"
-      ],
-      "who_can_ask": [
-        "students"
-      ],
-      "monthly_budget": 2,
-      "answers_questions": true,
-      "campus_events_per_term": 0,
-      "languages": [
-        "en",
-        "fr"
-      ],
-      "format": "voice note reply",
-      "days": [
-        "Wed",
-        "Sun",
-        "Tue"
-      ],
-      "never": [
-        "sales pitches"
-      ],
-      "meeting_link": null,
-      "paused": false
-    },
-    "given_this_month": 0,
-    "ledger": {
-      "answers_given": 17,
-      "meetings_hosted": 0,
-      "credits": 11
-    },
-    "demo_role": null
-  },
-  {
-    "id": "a-0030",
-    "name": "Tomás Herrera",
-    "class_year": 2004,
-    "programme": "EMBA",
-    "city": "London",
-    "country": "United Kingdom",
-    "chapter": "United Kingdom",
-    "sector": "AI",
-    "role": "Managing Director",
-    "company": "Ferro Logistics",
-    "languages": [
-      "en"
-    ],
-    "policy": {
-      "topics": [
-        "entrepreneurship"
-      ],
-      "who_can_ask": [
-        "students",
-        "alumni"
-      ],
-      "monthly_budget": 1,
-      "answers_questions": true,
-      "campus_events_per_term": 1,
-      "languages": [
-        "en",
-        "fr"
-      ],
-      "format": "20 min video",
-      "days": [
-        "Wed",
-        "Tue"
-      ],
-      "never": [
-        "none"
-      ],
-      "meeting_link": null,
-      "paused": false
-    },
-    "given_this_month": 0,
-    "ledger": {
-      "answers_given": 10,
-      "meetings_hosted": 5,
-      "credits": 16
-    },
-    "demo_role": null
-  },
-  {
-    "id": "a-0031",
-    "name": "Astrid Vogel",
-    "class_year": 2012,
-    "programme": "EMBA",
-    "city": "Tokyo",
-    "country": "Japan",
-    "chapter": "Japan",
-    "sector": "AI",
-    "role": "Strategy Director",
-    "company": "Atelier Nord",
-    "languages": [
-      "en"
-    ],
-    "policy": {
-      "topics": [
-        "AI",
-        "luxury"
-      ],
-      "who_can_ask": [
-        "alumni"
-      ],
-      "monthly_budget": 1,
-      "answers_questions": true,
-      "campus_events_per_term": 2,
-      "languages": [
-        "en",
-        "fr",
-        "it"
-      ],
-      "format": "30 min video",
-      "days": [
-        "Fri",
-        "Mon",
-        "Tue"
-      ],
-      "never": [
-        "none"
-      ],
-      "meeting_link": null,
-      "paused": false
-    },
-    "given_this_month": 2,
-    "ledger": {
-      "answers_given": 2,
-      "meetings_hosted": 6,
-      "credits": 20
-    },
-    "demo_role": null
-  },
-  {
-    "id": "a-0032",
-    "name": "François-Xavier Nodot",
-    "class_year": 1998,
-    "programme": "MSc Marketing",
-    "city": "Berlin",
-    "country": "Germany",
-    "chapter": "Germany",
-    "sector": "private equity",
-    "role": "Strategy Director",
-    "company": "Lumen Analytics",
-    "languages": [
-      "en"
-    ],
-    "policy": {
-      "topics": [
-        "product",
-        "entrepreneurship"
-      ],
-      "who_can_ask": [
-        "alumni",
-        "students"
-      ],
-      "monthly_budget": 2,
-      "answers_questions": true,
-      "campus_events_per_term": 1,
-      "languages": [
-        "en",
-        "fr"
-      ],
-      "format": "20 min video",
-      "days": [
-        "Tue",
-        "Mon"
-      ],
-      "never": [
-        "none"
-      ],
-      "meeting_link": null,
-      "paused": false
-    },
-    "given_this_month": 1,
-    "ledger": {
-      "answers_given": 16,
-      "meetings_hosted": 7,
-      "credits": 3
     },
     "demo_role": null
   },
@@ -1809,7 +1611,205 @@
     "demo_role": "judge_accept"
   },
   {
-    "id": "a-0033",
+    "id": "a-0034",
+    "name": "Léa Vasseur",
+    "class_year": 2003,
+    "programme": "EMBA",
+    "city": "Montréal",
+    "country": "Canada",
+    "chapter": "Canada",
+    "sector": "consulting",
+    "role": "Head of Marketing",
+    "company": "MistralWorks",
+    "languages": [
+      "en",
+      "fr",
+      "ar"
+    ],
+    "policy": {
+      "topics": [
+        "luxury",
+        "AI"
+      ],
+      "who_can_ask": [
+        "students"
+      ],
+      "monthly_budget": 2,
+      "answers_questions": true,
+      "campus_events_per_term": 0,
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "format": "voice note reply",
+      "days": [
+        "Wed",
+        "Sun",
+        "Tue"
+      ],
+      "never": [
+        "sales pitches"
+      ],
+      "meeting_link": null,
+      "paused": false
+    },
+    "given_this_month": 0,
+    "ledger": {
+      "answers_given": 17,
+      "meetings_hosted": 0,
+      "credits": 11
+    },
+    "demo_role": null
+  },
+  {
+    "id": "a-0035",
+    "name": "Tomás Herrera",
+    "class_year": 2004,
+    "programme": "EMBA",
+    "city": "London",
+    "country": "United Kingdom",
+    "chapter": "United Kingdom",
+    "sector": "AI",
+    "role": "Managing Director",
+    "company": "Ferro Logistics",
+    "languages": [
+      "en"
+    ],
+    "policy": {
+      "topics": [
+        "entrepreneurship"
+      ],
+      "who_can_ask": [
+        "students",
+        "alumni"
+      ],
+      "monthly_budget": 1,
+      "answers_questions": true,
+      "campus_events_per_term": 1,
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "format": "20 min video",
+      "days": [
+        "Wed",
+        "Tue"
+      ],
+      "never": [
+        "none"
+      ],
+      "meeting_link": null,
+      "paused": false
+    },
+    "given_this_month": 0,
+    "ledger": {
+      "answers_given": 10,
+      "meetings_hosted": 5,
+      "credits": 16
+    },
+    "demo_role": null
+  },
+  {
+    "id": "a-0036",
+    "name": "Astrid Vogel",
+    "class_year": 2012,
+    "programme": "EMBA",
+    "city": "Tokyo",
+    "country": "Japan",
+    "chapter": "Japan",
+    "sector": "AI",
+    "role": "Strategy Director",
+    "company": "Atelier Nord",
+    "languages": [
+      "en"
+    ],
+    "policy": {
+      "topics": [
+        "AI",
+        "luxury"
+      ],
+      "who_can_ask": [
+        "alumni"
+      ],
+      "monthly_budget": 1,
+      "answers_questions": true,
+      "campus_events_per_term": 2,
+      "languages": [
+        "en",
+        "fr",
+        "it"
+      ],
+      "format": "30 min video",
+      "days": [
+        "Fri",
+        "Mon",
+        "Tue"
+      ],
+      "never": [
+        "none"
+      ],
+      "meeting_link": null,
+      "paused": false
+    },
+    "given_this_month": 2,
+    "ledger": {
+      "answers_given": 2,
+      "meetings_hosted": 6,
+      "credits": 20
+    },
+    "demo_role": null
+  },
+  {
+    "id": "a-0037",
+    "name": "François-Xavier Nodot",
+    "class_year": 1998,
+    "programme": "MSc Marketing",
+    "city": "Berlin",
+    "country": "Germany",
+    "chapter": "Germany",
+    "sector": "private equity",
+    "role": "Strategy Director",
+    "company": "Lumen Analytics",
+    "languages": [
+      "en"
+    ],
+    "policy": {
+      "topics": [
+        "product",
+        "entrepreneurship"
+      ],
+      "who_can_ask": [
+        "alumni",
+        "students"
+      ],
+      "monthly_budget": 2,
+      "answers_questions": true,
+      "campus_events_per_term": 1,
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "format": "20 min video",
+      "days": [
+        "Tue",
+        "Mon"
+      ],
+      "never": [
+        "none"
+      ],
+      "meeting_link": null,
+      "paused": false
+    },
+    "given_this_month": 1,
+    "ledger": {
+      "answers_given": 16,
+      "meetings_hosted": 7,
+      "credits": 3
+    },
+    "demo_role": null
+  },
+  {
+    "id": "a-0038",
     "name": "Zainab Al-Farsi",
     "class_year": 2010,
     "programme": "Grande Ecole",
@@ -1857,7 +1857,7 @@
     "demo_role": null
   },
   {
-    "id": "a-0034",
+    "id": "a-0039",
     "name": "Charles de Vallon",
     "class_year": 2013,
     "programme": "MBA",
@@ -1907,7 +1907,7 @@
     "demo_role": null
   },
   {
-    "id": "a-0035",
+    "id": "a-0040",
     "name": "Hana Kobayashi",
     "class_year": 2018,
     "programme": "MSc Financial Economics",
@@ -1956,7 +1956,7 @@
     "demo_role": null
   },
   {
-    "id": "a-0036",
+    "id": "a-0041",
     "name": "Olivier Santini",
     "class_year": 2009,
     "programme": "MBA",
@@ -2003,7 +2003,7 @@
     "demo_role": null
   },
   {
-    "id": "a-0037",
+    "id": "a-0042",
     "name": "Mathilde Joubert",
     "class_year": 2001,
     "programme": "MSc Marketing",
@@ -2049,7 +2049,7 @@
     "demo_role": null
   },
   {
-    "id": "a-0038",
+    "id": "a-0043",
     "name": "Diego Fuentes",
     "class_year": 2021,
     "programme": "EMBA",
@@ -2100,7 +2100,7 @@
     "demo_role": null
   },
   {
-    "id": "a-0039",
+    "id": "a-0044",
     "name": "Emma Källström",
     "class_year": 2017,
     "programme": "MSc Data Science for Business",
@@ -2150,7 +2150,7 @@
     "demo_role": null
   },
   {
-    "id": "a-0040",
+    "id": "a-0045",
     "name": "Samir Bouzid",
     "class_year": 1995,
     "programme": "MSc Data Science for Business",
@@ -2198,7 +2198,7 @@
     "demo_role": null
   },
   {
-    "id": "a-0041",
+    "id": "a-0046",
     "name": "Constance Aubriot",
     "class_year": 2016,
     "programme": "MSc Marketing",

@@ -271,10 +271,13 @@ function handleAsk({ question, presetId, askerId }) {
   const tokens = new Set(tokenize(text));
   const topics = preset?.topics ?? KNOWN_TOPICS.filter((t) => tokens.has(t.toLowerCase()));
   const routed = routeQuestion({ question: text, topics, asker: askerWithType, alumni: store.alumni });
-  const canned = store.cannedReplies[presetId] ?? store.cannedReplies._generic;
+  const canned = store.cannedReplies[presetId] ?? [];
+  const generic = store.cannedReplies._generic ?? [];
 
   const replies = routed.map((alum, i) => {
-    const cannedReply = canned.find((r) => r.alum_id === alum.id) ?? canned[i % canned.length];
+    // Only alumni with their own recorded reply carry it; everyone else
+    // answers with the generic note — never another author's words.
+    const cannedReply = canned.find((r) => r.alum_id === alum.id) ?? generic[i % Math.max(generic.length, 1)];
     return {
       alum_id: alum.id,
       name: alum.name,
