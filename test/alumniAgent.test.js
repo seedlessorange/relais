@@ -155,6 +155,24 @@ test('records "only until five" from a human voice reply as an until-17:00 const
   assert.equal(d.slot, '2026-11-28T15:00');
 });
 
+test('treats a tapped "Accept" button reply as a yes', () => {
+  const d = decideFromHumanReply({
+    reply: 'Accept',
+    pendingBrief: { slot: '2026-11-28T15:00', constraint: null },
+  });
+  assert.equal(d.decision, 'accept');
+  assert.equal(d.reason_code, 'human_accepted');
+});
+
+test('treats a tapped "Decline" button reply as a no', () => {
+  const d = decideFromHumanReply({
+    reply: 'Decline',
+    pendingBrief: { slot: '2026-11-28T15:00', constraint: null },
+  });
+  assert.equal(d.decision, 'decline');
+  assert.equal(d.reason_code, 'human_declined');
+});
+
 test('never shares contact details in any decision message', () => {
   const cases = [
     decideBrief({ mission: baseMission, alum: baseAlum }),

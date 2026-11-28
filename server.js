@@ -129,7 +129,8 @@ async function negotiate(mission) {
     let decision;
     let human = false;
     if (alum.demo_role === 'judge_counter_time') {
-      // The demo moment: the card goes to the human, who answers by voice.
+      // The demo moment: the card goes to the human, who answers by voice
+      // — on the web phone panel, and on a real WhatsApp if configured.
       const ownDecision = decideBrief({ mission, alum });
       emit(mission, {
         type: 'card_sent',
@@ -139,6 +140,7 @@ async function negotiate(mission) {
         buttons: ['Accept', 'Adjust', 'Decline'],
         hint: 'Card delivered on WhatsApp, waiting for a human reply (voice note or buttons).',
       });
+      await deliverCardToPhone(alum, brief);
       decision = await waitForHumanReply(mission, alum, ownDecision);
       human = decision.reason_code === 'human_accepted' || decision.reason_code === 'human_declined';
       emit(mission, { type: human ? 'decision_from_human' : 'decision_counter', alumId: alum.id, name: alum.name, decision });
@@ -187,6 +189,31 @@ function waitForHumanReply(mission, alum, fallbackDecision) {
     }, HUMAN_CARD_TIMEOUT_MS);
     pendingCards.set(key, { resolve: (d) => { clearTimeout(timer); resolve(d); }, alumId: alum.id });
   });
+}
+
+// On a real WhatsApp setup, the card is delivered to the registered alum
+// phone with the three buttons from the handover document.
+async function deliverCardToPhone(alum, brief) {
+  if (!whatsappConfigured()) return;
+  const to = process.env.WHATSAPP_ALUM_NUMBER;
+  if (!to) return;
+  try {
+    await sendMessages({
+      token: process.env.WHATSAPP_TOKEN,
+      phoneNumberId: process.env.WHATSAPP_PHONE_NUMBER_ID,
+      messages: [buildOutbound(
+        to,
+        `A request fits your giving policy, ${alum.name.split(' ')[0]}:\n\n${brief}\n\nAnswer by voice, or tap a button.`,
+        [
+          { id: 'accept', title: 'Accept' },
+          { id: 'adjust', title: 'Adjust' },
+          { id: 'decline', title: 'Decline' },
+        ]
+      )],
+    });
+  } catch (e) {
+    console.error('card delivery to phone failed:', e.message);
+  }
 }
 
 function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
@@ -751,6 +778,19 @@ async function whatsappWebhook(body, res) {
     }
   } else if (identity.role === 'alum') {
     const pendingKey = [...pendingCards.keys()].find((k) => k.endsWith(`:${identity.id}`));
+    if (inbound.kind === 'interactive' && (inbound.text ?? '').toLowerCase() === 'adjust') {
+      // The human wants to propose something: the card stays pending and
+      // the agent asks for a voice note, e.g. "Yes, but only until five."
+      reply('Send a voice note with what works for you — for example: "Yes, happy to help, but only until five."');
+      if (whatsappConfigured()) {
+        try {
+          await sendMessages({ token: process.env.WHATSAPP_TOKEN, phoneNumberId: process.env.WHATSAPP_PHONE_NUMBER_ID, messages: out });
+        } catch (e) {
+          console.error('whatsapp send failed:', e.message);
+        }
+      }
+      return sendJson(res, 200, { sent: whatsappConfigured(), messages: out });
+    }
     if (pendingKey) {
       const [missionId] = pendingKey.split(':');
       const pending = pendingCards.get(pendingKey);
