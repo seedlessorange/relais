@@ -105,6 +105,42 @@ main{max-width:1080px;margin:0 auto;padding:36px 24px 90px}
 .person b{font-weight:600;display:block}
 .empty{color:var(--soft);font-size:14px;padding:6px 0}
 .foot{text-align:center;color:var(--soft);font-size:12px;margin-top:40px}
+.need{border-left:3px solid var(--pop)}
+.need .kind{font-size:12px;font-weight:600;color:var(--pop-deep)}
+.need h3{font-size:15.5px;font-weight:600;margin:4px 0 6px}
+.need .why{font-size:13px;color:var(--soft);background:var(--dim);border-radius:8px;padding:8px 10px;margin-top:10px}
+.need .acts{display:flex;gap:8px;margin-top:14px}
+.need.done{border-left-color:var(--green)}
+.done-note{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--green);font-weight:500;margin-top:12px}
+.cal{display:flex;gap:14px;align-items:flex-start}
+.cal .d{flex:0 0 52px;text-align:center;border:1px solid var(--line);border-radius:8px;padding:6px 0;background:#fff}
+.cal .d b{display:block;font-size:19px;font-weight:600;color:var(--navy);line-height:1.1}
+.cal .d span{font-size:11px;color:var(--soft);text-transform:none}
+.log{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.log:last-child{border-bottom:0;padding-bottom:0}
+.log .ic{flex:0 0 22px;height:22px;border-radius:99px;display:grid;place-items:center;font-size:12px;font-weight:600}
+.log .ic.ok{background:var(--green-tint);color:var(--green)}
+.log .ic.no{background:var(--dim);color:var(--soft)}
+.quote{font-size:14.5px;line-height:1.55}
+.quote+.quote{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.mini div{background:var(--dim);border-radius:8px;padding:10px;text-align:center}
+.mini b{display:block;font-size:20px;color:var(--navy);font-weight:600}
+.door{background:var(--navy);color:#fff;border:0}
+.door .muted{color:#C6D0EA}
+.door .bar{background:rgba(255,255,255,.18)}
+.door .bar i{background:var(--pop)}
+.door a{color:#fff;text-decoration:underline}
+.chan{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.chan:last-child{border-bottom:0}
+.chan .nm{display:flex;gap:10px;align-items:center;font-weight:500}
+.chan .lg{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff}
+select{font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.steps li:last-child{border-bottom:0}
+.steps li::before{content:counter(s);flex:0 0 22px;height:22px;border-radius:99px;background:var(--tint);color:var(--blue);font-size:12px;font-weight:600;display:grid;place-items:center}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;z-index:20}
 </style>
 </head>
 <body>
@@ -119,6 +155,11 @@ let token = localStorage.getItem('relais_portal_token');
 let me = null;
 let tab = 'home';
 let askResult = null;
+const decided = {};
+let liDone = null;
+const toast = (t) => { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); };
+const day = (iso) => { const d = new Date(iso); return `<div class="d"><b>${d.getDate()}</b><span>${d.toLocaleString('en-GB', { month: 'short' })}</span></div>`; };
+const time = (iso) => new Date(iso).toLocaleString('en-GB', { weekday: 'short', hour: '2-digit', minute: '2-digit' });
 
 async function api(path, body) {
   const res = await fetch(path, {
@@ -184,7 +225,7 @@ async function load() {
 }
 
 // ------------------------------------------------------------------ shell
-const TABS = [['home', 'Home'], ['missions', 'Missions'], ['answers', 'Answers'], ['giving', 'Giving'], ['profile', 'Profile']];
+const TABS = [['home', 'Home'], ['missions', 'Missions'], ['answers', 'Answers'], ['giving', 'Open door'], ['profile', 'Profile']];
 function render() {
   const m = me.member;
   const sub = me.kind === 'alum' ? `${m.programme} ${m.class_year}` : `${m.programme} ${m.year}`;
@@ -219,36 +260,115 @@ function askBlock() {
   if (askResult?.source === 'library') {
     out = `<div class="brief"><span class="tag dot on">From the library, answered at once</span><h3 style="margin-top:10px">${esc(askResult.entry.question)}</h3><p>${esc(askResult.entry.brief)}</p><p class="small muted" style="margin-top:10px">By ${esc((askResult.entry.authors ?? []).join(', '))}</p></div>`;
   } else if (askResult?.source === 'routed' && !askResult.routed.length) {
-    out = `<div class="brief"><span class="tag dot wait">No match yet</span><p style="margin-top:10px">No alum's policy covers this question right now, so nobody was contacted. Try naming the topic, for example product, fintech, finance or careers.</p></div>`;
+    out = `<div class="brief"><span class="tag dot wait">No match yet</span><p style="margin-top:10px">No alum's open door covers this question right now, so nobody was contacted. Try naming the topic, for example product, fintech, finance or careers.</p></div>`;
   } else if (askResult?.source === 'routed') {
-    out = `<div class="brief"><span class="tag dot wait">Sent to ${askResult.routed.length} alumni whose policy covers it</span><h3 style="margin-top:10px">One brief, credited to each author</h3><p>${esc(askResult.brief.brief)}</p><p style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap">${askResult.routed.map((r) => `<span class="tag blue">${esc(r.alum.name)}</span>`).join('')}</p></div>`;
+    out = `<div class="brief"><span class="tag dot wait">Sent to ${askResult.routed.length} alumni whose open door covers it</span><h3 style="margin-top:10px">One brief, credited to each author</h3><p>${esc(askResult.brief.brief)}</p><p style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap">${askResult.routed.map((r) => `<span class="tag blue">${esc(r.alum.name)}</span>`).join('')}</p></div>`;
   } else if (askResult?.error) {
     out = `<p class="err">${esc(askResult.error)}</p>`;
   }
   return `<form class="askbar" id="ask-form"><input id="ask-input" type="text" placeholder="Ask the network a question" autocomplete="off"><button class="btn pop">Ask</button></form>${out}`;
 }
 
+const CH = {
+  app: ['Relais app', '#1C3165', 'R'], whatsapp: ['WhatsApp', '#25A35A', 'W'], email: ['Email', '#3B59AF', '@'],
+  slack: ['Slack', '#611F69', 'S'], teams: ['Microsoft Teams', '#4B53BC', 'T'], telegram: ['Telegram', '#2AA3DF', 'T'],
+};
+const ROUTE_LABELS = [['needs_you', 'Requests that need my answer'], ['answers', 'Answers to my questions'], ['digest', 'Weekly digest'], ['invites', 'Calendar invites and confirmations']];
+
+function needsYou() {
+  const items = me.demo.needs_you ?? [];
+  if (!items.length) return '';
+  const open = items.filter((n) => !decided[n.id]).length;
+  return `<div class="sec"><h2>Needs you</h2><span class="small muted">${open ? `${open} waiting` : 'All answered'}</span></div>
+  ${items.map((n) => `<div class="card need ${decided[n.id] ? 'done' : ''}">
+    <div class="kind">${esc(n.kind)} · ${esc(n.from)}</div>
+    <h3>${esc(n.text)}</h3>
+    ${decided[n.id]
+      ? `<div class="done-note">✓ ${esc(decided[n.id] === 'yes' ? n.yes : 'Your agent declined politely, without giving a reason.')}</div>`
+      : `<div class="why">${esc(n.why)}</div><div class="acts"><button class="btn" data-decide="${esc(n.id)}" data-v="yes">Yes</button><button class="btn line" data-decide="${esc(n.id)}" data-v="no">Not this time</button></div>`}
+  </div>`).join('')}`;
+}
+
+function comingUp() {
+  const items = me.demo.coming_up ?? [];
+  if (!items.length) return '';
+  return `<div class="sec"><h2>Coming up</h2><span class="small muted">In your calendar</span></div>
+  <div class="card">${items.map((c) => `<div class="row"><div class="cal">${day(c.when)}<div><b style="font-weight:600">${esc(c.title)}</b><div class="small muted">${esc(time(c.when))} · ${esc(c.where)}</div><div class="small" style="margin-top:2px">${esc(c.note)}</div></div></div></div>`).join('')}</div>`;
+}
+
+function agentWeek() {
+  const w = me.demo.agent_week; if (!w) return '';
+  return `<div class="sec"><h2>What your agent did this week</h2></div>
+  <div class="card"><p style="font-weight:500;margin-bottom:6px">${esc(w.summary)}</p>
+  ${w.log.map((l) => `<div class="log"><span class="ic ${l.outcome === 'accepted' ? 'ok' : 'no'}">${l.outcome === 'accepted' ? '✓' : '–'}</span><div><b style="font-weight:600">${esc(l.who)}</b> <span class="muted">· ${esc(l.what)}</span><div class="small muted">${l.outcome === 'accepted' ? 'Accepted' : 'Declined for you'}: ${esc(l.why)}</div></div></div>`).join('')}</div>`;
+}
+
+function usedThisMonth() { return (me.member.given_this_month ?? 0) + (me.demo.booked_this_month ?? 0); }
+const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+function doorCard() {
+  const m = me.member; const p = m.policy; const pct = Math.min(100, Math.round(usedThisMonth() / Math.max(1, p.monthly_budget) * 100));
+  return `<div class="card door"><div class="small muted">Your open door</div>
+    <p style="font-size:16px;font-weight:500;margin-top:6px">${p.paused ? 'Closed for now. Nobody can reach you through Relais.' : `${esc(cap((p.topics ?? []).join(' and ')))}, for ${esc((p.who_can_ask ?? []).join(' and '))}, ${esc(p.monthly_budget)} a month, ${esc(p.format ?? 'any format')}.`}</p>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <p class="small muted" style="margin-top:8px">${esc(usedThisMonth())} of ${esc(p.monthly_budget)} used this month · <a href="#" data-goto="giving">Change</a></p></div>`;
+}
+
+function thanks() {
+  const t = me.demo.thanks ?? []; const y = me.demo.year;
+  return `<div class="sec"><h2>Thank-yous</h2><span class="small muted">This year</span></div>
+  <div class="card">${y ? `<div class="mini" style="margin:0 0 16px"><div><b>${esc(y.people_helped)}</b><span class="small muted">people helped</span></div><div><b>${esc(y.hours)}h</b><span class="small muted">given</span></div><div><b>${esc(y.countries)}</b><span class="small muted">countries</span></div></div>` : ''}
+  ${t.map((q) => `<div class="quote">“${esc(q.text)}”<div class="small muted" style="margin-top:4px">${esc(q.from)}</div></div>`).join('')}</div>`;
+}
+
+function chapterCard() {
+  const c = me.demo.chapter; if (!c) return '';
+  return `<div class="sec"><h2>${esc(c.name)}</h2><span class="small muted">${esc(c.members.toLocaleString('en-GB'))} members</span></div>
+  <div class="card"><div class="row"><div class="cal">${day(c.next.when)}<div><b style="font-weight:600">${esc(c.next.title)}</b><div class="small muted">${esc(c.next.going)} going</div></div></div></div>
+  <div class="row"><span>${esc(c.newcomers)} newcomers in the last 60 days</span><span class="tag dot wait">Say hello</span></div>
+  <div class="row"><span class="small">${esc(c.demand)}</span></div></div>`;
+}
+
 function home() {
   const m = me.member; const alum = me.kind === 'alum';
-  const side = alum
-    ? `<div class="sec"><h2>Students you could help</h2><span class="small muted">Inside your policy</span></div>
-       <div class="card">${me.suggestions.length ? me.suggestions.map((s) => `<div class="row"><div class="person"><div class="avatar soft">${esc(initials(s.name))}</div><div><b>${esc(s.name)}</b><span class="small muted">${esc(s.programme)} ${esc(s.year)} · asking about ${esc((s.asks ?? []).join(', '))}</span></div></div></div>`).join('') : '<p class="empty">No open asks match your policy right now.</p>'}</div>
-       <div class="credit"><i></i><span>${esc(m.ledger.credits ?? 0)} credits: your own questions go first.</span></div>`
-    : `<div class="sec"><h2>Alumni open to you</h2><span class="small muted">This month</span></div>
-       <div class="card">${me.suggestions.length ? me.suggestions.map((s) => `<div class="row"><div class="person"><div class="avatar soft">${esc(initials(s.name))}</div><div><b>${esc(s.name)}</b><span class="small muted">${esc([[s.role, s.company].filter(Boolean).join(', ') || `${s.programme ?? 'Alum'} ${s.class_year ?? ''}`.trim(), s.city].filter(Boolean).join(' · '))}</span></div></div><span class="tag dot on">${esc(s.left_this_month)} left</span></div>`).join('') : '<p class="empty">Nobody matches your goals yet.</p>'}</div>`;
+  if (!alum) {
+    const helped = me.demo.helped_you ?? [];
+    return `
+    <div class="hello"><div><h1>${greeting()}, ${esc(first(m.name))}</h1><p class="muted" style="margin-top:4px">${esc(m.programme)} ${esc(m.year)} · ${esc(m.city)} · interested in ${esc((m.asks ?? []).join(' and '))}</p></div></div>
+    <div class="cols"><div>
+      ${askBlock()}
+      <div class="sec"><h2>Your missions</h2><span class="small muted">${me.missions.length} recent</span></div>
+      ${me.missions.length ? me.missions.slice(0, 3).map(missionCard).join('') : `<div class="card"><p class="empty">Say what you need, for example "two alumni in product in Madrid", and your agent finds people who have said yes to that.</p></div>`}
+      ${comingUp()}
+      ${helped.length ? `<div class="sec"><h2>Alumni who helped you this year</h2><span class="small muted">${helped.length}</span></div><div class="card">${helped.map((h) => `<div class="row"><div class="person"><div class="avatar soft">${esc(initials(h.name))}</div><div><b>${esc(h.name)}</b><span class="small muted">${esc(h.what)}</span></div></div><span class="small muted">${esc(new Date(h.when).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }))}</span></div>`).join('')}</div>` : ''}
+    </div><div>
+      <div class="sec"><h2>Alumni open to you</h2><span class="small muted">This month</span></div>
+      <div class="card">${me.suggestions.length ? me.suggestions.map((s) => `<div class="row"><div class="person"><div class="avatar soft">${esc(initials(s.name))}</div><div><b>${esc(s.name)}</b><span class="small muted">${esc([[s.role, s.company].filter(Boolean).join(', ') || `${s.programme ?? 'Alum'} ${s.class_year ?? ''}`.trim(), s.city].filter(Boolean).join(' · '))}</span></div></div><span class="tag dot on">${esc(s.left_this_month)} left</span></div>`).join('') : '<p class="empty">Nobody matches your goals yet.</p>'}</div>
+      ${chapterCard()}
+      ${me.demo.graduation ? `<div class="credit" style="align-items:flex-start"><i style="margin-top:6px"></i><span>Graduation: ${esc(me.demo.graduation)}</span></div>` : ''}
+    </div></div>`;
+  }
   return `
-  <div class="hello"><div><h1>${greeting()}, ${esc(first(m.name))}</h1><p class="muted" style="margin-top:4px">${alum ? `${esc(m.role)}, ${esc(m.company)} · ${esc(m.city)}` : `${esc(m.programme)} ${esc(m.year)} · ${esc(m.city)} · interested in ${esc((m.asks ?? []).join(' and '))}`}</p></div>
-    ${alum ? `<span class="tag dot ${m.policy.paused ? 'wait' : 'on'}">${m.policy.paused ? 'Giving paused' : `Giving active · ${m.given_this_month} of ${m.policy.monthly_budget} used this month`}</span>` : ''}</div>
+  <div class="hello"><div><h1>${greeting()}, ${esc(first(m.name))}</h1><p class="muted" style="margin-top:4px">${esc(m.role)}, ${esc(m.company)} · ${esc(m.city)}</p></div>
+    <span class="tag dot ${m.policy.paused ? 'wait' : 'on'}">${m.policy.paused ? 'Door closed for now' : `Door open · ${usedThisMonth()} of ${m.policy.monthly_budget} used this month`}</span></div>
   <div class="cols"><div>
+    ${needsYou()}
+    ${comingUp()}
+    ${me.missions.length ? `<div class="sec"><h2>Booked by your agent</h2><span class="small muted">${me.missions.length} recent</span></div>${me.missions.slice(0, 3).map(missionCard).join('')}` : ''}
+    ${agentWeek()}
+    <div class="sec"><h2>Ask the network</h2><span class="small muted">${esc(m.ledger.credits ?? 0)} credits, your questions go first</span></div>
     ${askBlock()}
-    <div class="sec"><h2>${alum ? 'Your commitments' : 'Missions in your network'}</h2><span class="small muted">${me.missions.length} recent</span></div>
-    ${me.missions.length ? me.missions.slice(0, 3).map(missionCard).join('') : `<div class="card"><p class="empty">${alum ? 'Nothing booked yet. Requests that fit your policy will appear here.' : 'No missions yet.'}</p></div>`}
-  </div><div>${side}</div></div>`;
+  </div><div>
+    ${doorCard()}
+    ${thanks()}
+    <div class="sec"><h2>Students you could help</h2><span class="small muted">Inside your open door</span></div>
+    <div class="card">${me.suggestions.length ? me.suggestions.map((s) => `<div class="row"><div class="person"><div class="avatar soft">${esc(initials(s.name))}</div><div><b>${esc(s.name)}</b><span class="small muted">${esc(s.programme)} ${esc(s.year)} · asking about ${esc((s.asks ?? []).join(', '))}</span></div></div></div>`).join('') : '<p class="empty">No open requests fit your open door right now.</p>'}</div>
+    ${chapterCard()}
+  </div></div>`;
 }
 
 function missions() {
   return `<div class="hello"><div><h1>Missions</h1><p class="muted" style="margin-top:4px">${me.kind === 'alum' ? 'What your agent has agreed to on your behalf.' : 'Needs the network is staffing, agent to agent.'}</p></div></div>
-  ${me.missions.length ? me.missions.map(missionCard).join('') : '<div class="card"><p class="empty">Nothing here yet. Start one from the Relais overview, or wait for a request that fits your policy.</p></div>'}`;
+  ${me.missions.length ? me.missions.map(missionCard).join('') : '<div class="card"><p class="empty">Nothing here yet. Start one from the Relais overview, or wait for a request that fits your open door.</p></div>'}`;
 }
 
 function answers() {
@@ -261,38 +381,68 @@ function answers() {
   <div class="sec"><h2>${me.kind === 'alum' ? 'Your answers in the library' : 'From the library'}</h2></div>${lib || '<div class="card"><p class="empty">None yet.</p></div>'}`;
 }
 
+function channelsBlock() {
+  const c = me.demo.channels; const on = Object.keys(CH).filter((k) => c.connected[k]);
+  return `<div class="sec"><h2>Where Relais reaches you</h2><span class="small muted">Everything is always in the app too</span></div>
+  <div class="cols"><div><div class="card">
+    ${Object.entries(CH).map(([k, [name, color, letter]]) => `<div class="chan"><div class="nm"><span class="lg" style="background:${color}">${letter}</span><div>${esc(name)}<div class="small muted">${k === 'app' ? 'Always on' : c.connected[k] ? 'Connected' : 'Not connected'}</div></div></div>${k === 'app' ? '<span class="tag dot on">On</span>' : `<button class="switch ${c.connected[k] ? 'on' : ''}" data-chan="${k}" aria-label="${esc(name)}"></button>`}</div>`).join('')}
+  </div></div><div><div class="card">
+    <h3 style="font-size:15px;font-weight:600">What goes where</h3>
+    <p class="small muted" style="margin:4px 0 6px">Reply where the message arrives: tap a button, send a voice note, or answer the email.</p>
+    ${ROUTE_LABELS.map(([r, label]) => `<div class="chan"><span>${label}</span><select data-route="${r}">${on.map((k) => `<option value="${k}" ${c.routes[r] === k ? 'selected' : ''}>${esc(CH[k][0])}</option>`).join('')}</select></div>`).join('')}
+  </div></div></div>`;
+}
+
 function giving() {
   if (me.kind !== 'alum') {
-    return `<div class="hello"><div><h1>Giving</h1></div></div><div class="card"><h3 style="font-size:17px;font-weight:600">After graduation in June ${esc(me.member.year)}</h3><p style="margin-top:8px;max-width:60ch">Your account switches to the alumni view. Relais drafts a first giving policy from what you asked for as a student, and you decide what you are open to before anyone can reach you.</p></div>`;
+    return `<div class="hello"><div><h1>Your open door</h1><p class="muted" style="margin-top:4px">What you are happy to give, once you graduate.</p></div></div>
+    <div class="card"><h3 style="font-size:17px;font-weight:600">After graduation in June ${esc(me.member.year)}</h3><p style="margin-top:8px;max-width:62ch">Your account switches to the alumni view, and Relais drafts your first open door from what you asked about as a student. For you that could be product and fintech, for MBA students, once a month. Nobody can reach you until you approve it.</p></div>
+    ${channelsBlock()}`;
   }
-  const m = me.member; const p = m.policy; const used = m.given_this_month; const pct = Math.min(100, Math.round(used / Math.max(1, p.monthly_budget) * 100));
+  const m = me.member; const p = m.policy; const used = usedThisMonth(); const pct = Math.min(100, Math.round(used / Math.max(1, p.monthly_budget) * 100));
   const row = (k, v, control = '') => `<div class="row"><div><div class="k">${k}</div><div class="v">${v}</div></div>${control}</div>`;
-  return `<div class="hello"><div><h1>What I am open to</h1><p class="muted" style="margin-top:4px">${esc(m.name)} · ${esc(m.programme)} ${esc(m.class_year)} · ${esc(m.role)}</p></div><span class="tag dot ${p.paused ? 'wait' : 'on'}">${p.paused ? 'Paused' : 'Active'}</span></div>
+  return `<div class="hello"><div><h1>Your open door</h1><p class="muted" style="margin-top:4px">What you are happy to give, set once by voice. Your agent says yes to what fits and declines the rest politely.</p></div><span class="tag dot ${p.paused ? 'wait' : 'on'}">${p.paused ? 'Closed for now' : 'Open'}</span></div>
   <div class="cols"><div><div class="card">
     ${row('Topics', esc((p.topics ?? []).join(', ')))}
     ${row('Who can ask', esc((p.who_can_ask ?? []).join(' and ')))}
     ${row('Requests per month', 'Calls, coffees and events', `<span class="stepper"><button data-step="-1" aria-label="Fewer">−</button><span>${esc(p.monthly_budget)}</span><button data-step="1" aria-label="More">+</button></span>`)}
     ${row('Voice answers', p.answers_questions ? '30-second voice notes on' : 'Off', `<button class="switch ${p.answers_questions ? 'on' : ''}" id="toggle-answers" aria-label="Voice answers"></button>`)}
-    ${row('Campus events', `${esc(p.campus_events_per_term ?? 0)} per term`)}
+    ${row('Campus events', `${esc(p.campus_events_per_term ?? 0)} per term, always asked first`)}
     ${row('Languages', esc((p.languages ?? []).join(', ')))}
     ${row('Format', esc(p.format ?? 'not set') + (p.days?.length ? ` · ${esc(p.days.join(', '))}` : ''))}
-    ${row('Never', esc((p.never ?? []).join(', ') || 'nothing excluded'))}
+    ${row('Not for me', esc((p.never ?? []).join(', ') || 'nothing excluded'))}
     ${row('Meeting link', `<span class="muted">${esc(p.meeting_link ?? 'not set')}</span><div class="small muted">Shared only after both sides say yes.</div>`)}
   </div></div><div>
-    <div class="card"><h3 style="font-size:15px;font-weight:600">This month</h3><p class="small muted" style="margin-top:4px">${used} of ${esc(p.monthly_budget)} requests used. Your agent declines the rest politely.</p><div class="bar"><i style="width:${pct}%"></i></div></div>
-    <div class="card"><h3 style="font-size:15px;font-weight:600">${p.paused ? 'Your policy is paused' : 'Need a break?'}</h3><p class="small muted" style="margin:4px 0 14px">${p.paused ? 'Nobody can reach you through Relais until you resume.' : 'Pause and no request reaches you. Nothing is lost.'}</p><button class="btn line" id="pause">${p.paused ? 'Resume giving' : 'Pause for a month'}</button></div>
-  </div></div>`;
+    <div class="card"><h3 style="font-size:15px;font-weight:600">This month</h3><p class="small muted" style="margin-top:4px">${used} of ${esc(p.monthly_budget)} used. When the month is full, your agent offers next month instead.</p><div class="bar"><i style="width:${pct}%"></i></div></div>
+    <div class="card"><h3 style="font-size:15px;font-weight:600">Change it by voice</h3><p class="small muted" style="margin-top:4px">Send a voice note on WhatsApp, for example "No more than one a month until January." Your agent reads the change back before it applies.</p></div>
+    <div class="card"><h3 style="font-size:15px;font-weight:600">${p.paused ? 'Your door is closed' : 'Need a break?'}</h3><p class="small muted" style="margin:4px 0 14px">${p.paused ? 'Nobody can reach you through Relais until you reopen it.' : 'Close your door for a month. Nothing is lost.'}</p><button class="btn line" id="pause">${p.paused ? 'Open my door again' : 'Close for a month'}</button></div>
+  </div></div>
+  ${channelsBlock()}`;
 }
 
 function profile() {
-  const m = me.member; const alum = me.kind === 'alum'; const l = m.ledger ?? {};
-  return `<div class="card"><div class="person" style="gap:18px"><div class="avatar lg">${esc(initials(m.name))}</div><div><h1 style="font-size:24px;letter-spacing:-.015em;font-weight:600">${esc(m.name)}</h1><p>${alum ? `${esc(m.role)}, ${esc(m.company)}` : `${esc(m.programme)} student`}</p><p class="muted small">${esc(m.city)}${alum ? `, ${esc(m.country)} · ${esc(m.chapter)} chapter` : ''} · <span class="tag">${esc(m.programme)} ${esc(alum ? m.class_year : m.year)}</span></p></div></div></div>
+  const m = me.member; const alum = me.kind === 'alum'; const l = m.ledger ?? {}; const li = me.demo.linkedin;
+  const applied = Boolean(li?.suggestion && liDone === li.suggestion.id);
+  const sug = li?.suggestion && !applied ? li.suggestion : null;
+  return `<div class="card"><div class="person" style="gap:18px"><div class="avatar lg">${esc(initials(m.name))}</div><div><h1 style="font-size:24px;letter-spacing:-.015em;font-weight:600">${esc(m.name)}</h1><p>${alum ? `${esc(applied ? li.suggestion.to : m.role)}, ${esc(m.company)}` : `${esc(m.programme)} student`}</p><p class="muted small">${esc(m.city)}${alum ? `, ${esc(m.country)} · ${esc(m.chapter)} chapter` : ''} · <span class="tag">${esc(m.programme)} ${esc(alum ? m.class_year : m.year)}</span></p></div></div></div>
   ${alum ? `<div class="sec"><h2>Giving so far</h2></div><div class="stats"><div class="stat"><b>${esc(l.answers_given ?? 0)}</b><span class="small muted">voice answers</span></div><div class="stat"><b>${esc(l.meetings_hosted ?? 0)}</b><span class="small muted">meetings hosted</span></div><div class="stat"><b>${esc(l.credits ?? 0)}</b><span class="small muted">credits</span></div></div><div class="credit"><i></i><span>Credits move your own questions to the front. Nobody is blocked from asking.</span></div>` : ''}
-  <div class="sec"><h2>Network profile</h2></div><div class="card">
-    ${alum ? `<div class="row"><span class="muted">Sector</span><span class="v">${esc(m.sector)}</span></div><div class="row"><span class="muted">Languages</span><span class="v">${esc((m.languages ?? []).join(', '))}</span></div>` : `<div class="row"><span class="muted">Interested in</span><span class="v">${esc((m.asks ?? []).join(', '))}</span></div>`}
-    <div class="row"><span class="muted">LinkedIn sync</span><span class="tag dot on">Connected, changes apply with undo</span></div>
-    <div class="row"><span class="muted">Contact details</span><span class="v">Shared only after both sides say yes</span></div>
-  </div>`;
+  ${sug ? `<div class="sec"><h2>Profile update</h2></div><div class="card need"><div class="kind">From LinkedIn</div><h3>${esc(sug.field)}: ${esc(sug.from)} → ${esc(sug.to)}</h3><p class="small muted">${esc(sug.seen)}. Apply it to your HEC profile?</p><div class="acts"><button class="btn" id="li-apply">Apply</button><button class="btn line" id="li-skip">Not now</button></div></div>` : ''}
+  <div class="cols" style="margin-top:28px"><div>
+    <div class="sec" style="margin-top:0"><h2>Network profile</h2></div><div class="card">
+      ${alum ? `<div class="row"><span class="muted">Sector</span><span class="v">${esc(m.sector)}</span></div><div class="row"><span class="muted">Languages</span><span class="v">${esc((m.languages ?? []).join(', '))}</span></div>` : `<div class="row"><span class="muted">Interested in</span><span class="v">${esc((m.asks ?? []).join(', '))}</span></div>`}
+      <div class="row"><span class="muted">Contact details</span><span class="v">Shared only after both sides say yes</span></div>
+    </div>
+    ${li ? `<div class="sec"><h2>Recent changes</h2><span class="small muted">Each one can be undone</span></div><div class="card">${[...(applied ? [{ when: new Date().toISOString(), change: `${li.suggestion.field}: ${li.suggestion.to}`, via: 'LinkedIn, approved by you' }] : []), ...li.history].map((h) => `<div class="row"><div><div class="v">${esc(h.change)}</div><div class="small muted">${esc(new Date(h.when).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }))} · ${esc(h.via)}</div></div><button class="btn line" style="padding:5px 10px;font-size:12px" data-undo>Undo</button></div>`).join('')}</div>` : ''}
+  </div><div>
+    ${li ? `<div class="sec" style="margin-top:0"><h2>LinkedIn</h2></div><div class="card">
+      <ol class="steps">
+        <li><div><b style="font-weight:600">Sign in with LinkedIn</b><div class="small muted">${esc(li.signed_in)}. This confirms it is you and gives Relais your name, email and photo.</div></div></li>
+        <li><div><b style="font-weight:600">Import your profile once</b><div class="small muted">${esc(li.import)}. Mistral read your jobs and education, and you checked them.</div></div></li>
+        <li><div><b style="font-weight:600">Stay current</b><div class="small muted">${esc(li.sync)}</div></div></li>
+      </ol>
+      <p class="small muted" style="margin-top:10px">Relais never posts to LinkedIn and never reads anyone else's profile.</p>
+    </div>` : ''}
+  </div></div>`;
 }
 
 // ------------------------------------------------------------------ actions
@@ -317,6 +467,18 @@ function bind() {
   }));
   document.getElementById('toggle-answers')?.addEventListener('click', () => savePolicy({ answers_questions: !me.member.policy.answers_questions }));
   document.getElementById('pause')?.addEventListener('click', () => savePolicy({ paused: !me.member.policy.paused }));
+  document.querySelectorAll('[data-goto]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); tab = a.dataset.goto; render(); window.scrollTo(0, 0); }));
+  document.querySelectorAll('[data-decide]').forEach((b) => b.addEventListener('click', () => { decided[b.dataset.decide] = b.dataset.v; render(); toast(b.dataset.v === 'yes' ? 'Your agent is arranging it.' : 'Declined politely for you.'); }));
+  document.querySelectorAll('[data-chan]').forEach((b) => b.addEventListener('click', () => saveChannels({ connected: { [b.dataset.chan]: !me.demo.channels.connected[b.dataset.chan] } })));
+  document.querySelectorAll('[data-route]').forEach((sel) => sel.addEventListener('change', () => saveChannels({ routes: { [sel.dataset.route]: sel.value } })));
+  document.getElementById('li-apply')?.addEventListener('click', () => { liDone = me.demo.linkedin.suggestion.id; render(); toast('Applied to your HEC profile. You can undo it below.'); });
+  document.getElementById('li-skip')?.addEventListener('click', () => { me.demo.linkedin.suggestion = null; render(); });
+  document.querySelectorAll('[data-undo]').forEach((b) => b.addEventListener('click', () => toast('Undone in the demo. In a pilot this restores the previous value.')));
+}
+async function saveChannels(change) {
+  me.demo.channels = await api('/api/portal/channels', change);
+  render();
+  toast('Saved.');
 }
 
 load();

@@ -1,0 +1,333 @@
+{
+  "_note": "Fictional extra data for the member portal, so each signed-in view shows what a member would see after a few months of use.",
+  "a-0142": {
+    "needs_you": [
+      {
+        "id": "nv-1",
+        "from": "Club VIBE, HEC Paris",
+        "kind": "Campus event",
+        "text": "Judge the HEC Vibeathon 2027 final on Saturday 6 February, 14:00 to 17:00, on campus. Travel from Madrid is covered.",
+        "why": "Your open door allows one campus event per term and you have not used it. Campus invitations always come to you.",
+        "yes": "Your agent told Club VIBE yes and asked them to send the brief and travel details."
+      },
+      {
+        "id": "nv-2",
+        "from": "Sofía Marín, Grande École 2021",
+        "kind": "Coffee chat",
+        "text": "Moving to Madrid in January to join a payments start-up. Would you have 20 minutes, ideally an in-person coffee?",
+        "why": "It fits your topics, but you said video calls. Your agent asked you before offering a coffee.",
+        "yes": "Your agent offered Sofía a coffee near Cédrat Bank on Tuesday 12 January at 8:30."
+      }
+    ],
+    "coming_up": [
+      {
+        "when": "2026-12-08T18:30:00",
+        "title": "Call with Ravi Patel, MSc Financial Economics 2026",
+        "where": "Video call",
+        "note": "Moving from economics into product at a bank"
+      },
+      {
+        "when": "2026-12-10T13:30:00",
+        "title": "Spain chapter lunch",
+        "where": "Café Comercial, Madrid",
+        "note": "14 going. You are one of 3 hosts."
+      },
+      {
+        "when": "2026-12-15T09:00:00",
+        "title": "Voice answer due: pricing a B2B fintech product",
+        "where": "WhatsApp",
+        "note": "A question from Lina Haddad, MBA 2027. About 30 seconds."
+      }
+    ],
+    "agent_week": {
+      "summary": "Two accepted under your rules, three declined for you, two need you.",
+      "log": [
+        {
+          "outcome": "accepted",
+          "who": "Ravi Patel, MSc Financial Economics 2026",
+          "what": "Call on Tuesday 8 December",
+          "why": "Fits your topics, your days and your monthly limit."
+        },
+        {
+          "outcome": "accepted",
+          "who": "Lina Haddad, MBA 2027",
+          "what": "A 30-second voice answer on pricing",
+          "why": "You answer questions on product."
+        },
+        {
+          "outcome": "declined",
+          "who": "A recruiter at a payments start-up",
+          "what": "Wanted to discuss a role on your team",
+          "why": "You do not take recruiting requests."
+        },
+        {
+          "outcome": "declined",
+          "who": "Thomas Leroy, Grande École 2028",
+          "what": "Consulting interview practice",
+          "why": "Outside your topics. Passed to an alum who covers it."
+        },
+        {
+          "outcome": "declined",
+          "who": "Marta Ruiz, MSc Finance 2027",
+          "what": "Coffee on Thursday 3 December",
+          "why": "Thursdays are not in your days. She was offered Tuesday instead."
+        }
+      ]
+    },
+    "thanks": [
+      {
+        "from": "Lucía Gómez, MBA 2026",
+        "when": "2026-11-20",
+        "text": "Your advice on product case interviews got me through the final round at Nuvo Pay. Thank you!"
+      },
+      {
+        "from": "Arjun Mehta, MSc Data Science 2026",
+        "when": "2026-11-06",
+        "text": "Thanks for the 20 minutes. The map of Madrid fintech teams was exactly what I needed."
+      }
+    ],
+    "year": {
+      "people_helped": 14,
+      "hours": 6.5,
+      "countries": 5
+    },
+    "chapter": {
+      "name": "Spain chapter, Madrid",
+      "members": 1240,
+      "next": {
+        "title": "December lunch",
+        "when": "2026-12-10T13:30:00",
+        "going": 14
+      },
+      "newcomers": 6,
+      "demand": "9 members asked to meet people in product this month."
+    },
+    "linkedin": {
+      "signed_in": "Done on 3 September 2026",
+      "import": "Your profile PDF, imported on 12 November 2026",
+      "sync": "You live in the EU, so with your consent LinkedIn sends Relais your profile changes. You approve each one before it applies.",
+      "suggestion": {
+        "id": "li-1",
+        "field": "Job title",
+        "from": "Head of Product",
+        "to": "VP Product",
+        "seen": "Seen on your LinkedIn profile on 27 November"
+      },
+      "history": [
+        {
+          "when": "2026-11-12",
+          "change": "Languages: French added",
+          "via": "LinkedIn PDF"
+        },
+        {
+          "when": "2026-09-03",
+          "change": "Employer: Cédrat Bank since March 2024",
+          "via": "LinkedIn PDF"
+        },
+        {
+          "when": "2026-09-03",
+          "change": "City: Madrid",
+          "via": "Your voice note"
+        }
+      ]
+    },
+    "channels": {
+      "connected": {
+        "app": true,
+        "whatsapp": true,
+        "email": true,
+        "slack": false,
+        "teams": false,
+        "telegram": false
+      },
+      "routes": {
+        "needs_you": "whatsapp",
+        "answers": "whatsapp",
+        "digest": "email",
+        "invites": "email"
+      }
+    },
+    "booked_this_month": 1
+  },
+  "a-0310": {
+    "needs_you": [
+      {
+        "id": "nv-3",
+        "from": "Jonas Weber, MSc Data Science for Business 2028",
+        "kind": "Question",
+        "text": "Which AI skills do robotics teams in London look for in a first hire?",
+        "why": "You answer by voice note only. Your agent wants to know if you have 30 seconds this week.",
+        "yes": "Your agent told Jonas to expect a voice note from you by Friday."
+      }
+    ],
+    "coming_up": [
+      {
+        "when": "2026-12-11T17:00:00",
+        "title": "London chapter: AI and robotics evening",
+        "where": "Helix Robotics, King's Cross",
+        "note": "You offered the room. 38 going."
+      }
+    ],
+    "agent_week": {
+      "summary": "One accepted under your rules, two declined for you, one needs you.",
+      "log": [
+        {
+          "outcome": "accepted",
+          "who": "Ravi Patel, MSc Financial Economics 2026",
+          "what": "A voice answer on data roles in fintech",
+          "why": "You answer questions on AI."
+        },
+        {
+          "outcome": "declined",
+          "who": "A venture fund analyst",
+          "what": "Asked for an intro to your CEO",
+          "why": "Investment requests go to you, and you said no to them last month."
+        },
+        {
+          "outcome": "declined",
+          "who": "Chloé Bastien, Grande École 2027",
+          "what": "A 30-minute call",
+          "why": "You give voice answers, not calls."
+        }
+      ]
+    },
+    "thanks": [
+      {
+        "from": "Jonas Weber, MSc Data Science for Business 2028",
+        "when": "2026-11-18",
+        "text": "Your voice note on robotics hiring was the clearest answer I got all term."
+      }
+    ],
+    "year": {
+      "people_helped": 9,
+      "hours": 2,
+      "countries": 3
+    },
+    "chapter": {
+      "name": "UK chapter, London",
+      "members": 3870,
+      "next": {
+        "title": "AI and robotics evening",
+        "when": "2026-12-11T17:00:00",
+        "going": 38
+      },
+      "newcomers": 11,
+      "demand": "17 members asked about AI careers this month."
+    },
+    "linkedin": {
+      "signed_in": "Done on 14 October 2026",
+      "import": "Your LinkedIn data export, imported on 14 October 2026",
+      "sync": "LinkedIn only shares profile changes for members in the EU. You live in the UK, so every 3 months Relais asks on Slack: \"Still Engineering Lead at Helix Robotics?\" One tap, or a voice note if something changed.",
+      "suggestion": null,
+      "history": [
+        {
+          "when": "2026-10-14",
+          "change": "Role: Engineering Lead at Helix Robotics",
+          "via": "LinkedIn export"
+        }
+      ]
+    },
+    "channels": {
+      "connected": {
+        "app": true,
+        "whatsapp": false,
+        "email": true,
+        "slack": true,
+        "teams": false,
+        "telegram": false
+      },
+      "routes": {
+        "needs_you": "slack",
+        "answers": "slack",
+        "digest": "email",
+        "invites": "email"
+      }
+    }
+  },
+  "s-0002": {
+    "needs_you": [],
+    "coming_up": [
+      {
+        "when": "2026-12-03T19:00:00",
+        "title": "Answers due: negotiating a first offer",
+        "where": "Relais",
+        "note": "2 of 3 alumni have answered. Your brief is ready when the third does."
+      },
+      {
+        "when": "2026-12-10T13:30:00",
+        "title": "Spain chapter lunch",
+        "where": "Café Comercial, Madrid",
+        "note": "Students are welcome. Inès Moreau is hosting."
+      },
+      {
+        "when": "2027-02-06T14:00:00",
+        "title": "HEC Vibeathon 2027",
+        "where": "HEC Paris, Jouy-en-Josas",
+        "note": "Teams form in January."
+      }
+    ],
+    "helped_you": [
+      {
+        "name": "Alejandro Ruiz",
+        "what": "A call on fintech investing in Spain",
+        "when": "2026-10-14"
+      },
+      {
+        "name": "Camille Bonnet",
+        "what": "A voice answer on MBA internships in Madrid",
+        "when": "2026-10-29"
+      },
+      {
+        "name": "Lucas Fontaine",
+        "what": "A coffee on product roles",
+        "when": "2026-11-12"
+      }
+    ],
+    "year": {
+      "people_helped": 5,
+      "hours": 3,
+      "countries": 2
+    },
+    "graduation": "June 2027. Your account then becomes an alumni account, and Relais drafts your open door from what you asked about as a student.",
+    "chapter": {
+      "name": "Spain chapter, Madrid",
+      "members": 1240,
+      "next": {
+        "title": "December lunch",
+        "when": "2026-12-10T13:30:00",
+        "going": 14
+      },
+      "newcomers": 6,
+      "demand": "9 members asked to meet people in product this month."
+    },
+    "linkedin": {
+      "signed_in": "Done on 2 September 2026",
+      "import": "Your profile PDF, imported on 2 September 2026",
+      "sync": "You live in the EU, so with your consent LinkedIn sends Relais your profile changes. You approve each one before it applies.",
+      "suggestion": null,
+      "history": [
+        {
+          "when": "2026-09-02",
+          "change": "Previous role: Product Analyst at Ondra Pay",
+          "via": "LinkedIn PDF"
+        }
+      ]
+    },
+    "channels": {
+      "connected": {
+        "app": true,
+        "whatsapp": true,
+        "email": true,
+        "slack": false,
+        "teams": false,
+        "telegram": false
+      },
+      "routes": {
+        "needs_you": "whatsapp",
+        "answers": "whatsapp",
+        "digest": "email",
+        "invites": "email"
+      }
+    }
+  }
+}

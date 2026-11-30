@@ -60,8 +60,8 @@ function renderPersona() {
     }
   } else {
     contactEl.textContent = 'Relais · your agent';
-    presenceEl.textContent = 'Hugo Mercier · giving policy active';
-    system('You are Hugo Mercier (fictional). Your agent only brings you requests that fit your giving policy.');
+    presenceEl.textContent = 'Hugo Mercier · door open';
+    system('You are Hugo Mercier (fictional). Your agent only brings you requests that fit your open door.');
     note('No pending requests right now. Run a mission from the Missions view, one of the briefs will arrive here as a card.');
   }
 }

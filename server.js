@@ -16,7 +16,7 @@ import { applySync, undoSync } from './lib/agents/profileAgent.js';
 import { matchLibrary, routeQuestion, mergeReplies, buildLibraryBrief, tokenize } from './lib/agents/answersAgent.js';
 import { parsePolicyTranscript } from './lib/agents/policyParser.js';
 import { parseMissionTranscript } from './lib/agents/missionParser.js';
-import { portalLogin, portalMe, memberIdFromRequest, ACCOUNTS, DEMO_PASSWORD } from './lib/portal.js';
+import { portalLogin, portalMe, memberIdFromRequest, setChannels, ACCOUNTS, DEMO_PASSWORD } from './lib/portal.js';
 import { createMistralClient, DEFAULT_MODELS } from './lib/mistral.js';
 import { verifyHub, signatureHeader, parseInbound, buildOutbound, sendMessages, fetchMediaBase64, whatsappConfigured } from './lib/whatsapp.js';
 
@@ -203,7 +203,7 @@ async function deliverCardToPhone(alum, brief) {
       phoneNumberId: process.env.WHATSAPP_PHONE_NUMBER_ID,
       messages: [buildOutbound(
         to,
-        `A request fits your giving policy, ${alum.name.split(' ')[0]}:\n\n${brief}\n\nAnswer by voice, or tap a button.`,
+        `A request fits your open door, ${alum.name.split(' ')[0]}:\n\n${brief}\n\nAnswer by voice, or tap a button.`,
         [
           { id: 'accept', title: 'Accept' },
           { id: 'adjust', title: 'Adjust' },
@@ -532,6 +532,10 @@ const server = http.createServer(async (req, res) => {
         const session = portalLogin(body);
         return session ? sendJson(res, 200, session) : sendJson(res, 401, { error: 'Wrong email or password.' });
       }
+      if (resource === 'portal' && sub === 'channels') {
+        const id = memberIdFromRequest(req);
+        return id ? sendJson(res, 200, setChannels(id, body)) : sendJson(res, 401, { error: 'sign in first' });
+      }
 
       if (resource === 'settings') {
         // When the key is set in the environment (public deployments), it
@@ -804,7 +808,7 @@ async function whatsappWebhook(body, res) {
         ? `Recorded, you're booked${decision.constraint ? `, ${decision.constraint}` : ''}. Calendar invite sent.`
         : 'Recorded, your agent politely declined on your behalf.');
     } else {
-      reply('Your giving policy is active. I only bring you requests that fit it.');
+      reply('Your door is open. I only bring you requests that fit it.');
     }
   } else {
     reply('This number belongs to a demo member. Registered phones reach the organiser, student or alum agents.');
